@@ -410,13 +410,13 @@
       </div>
     </section>
   </main>
-
+  <!-- SCRIPT SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <!-- SCRIPT SUPABASE -->
 <script>
-  const SUPABASE_URL = 'https://odlixmkutxtlerervdix.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_oavycLnNmeI5CQITmCQAQw_i20qiAvo';
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
+ const SUPABASE_URL = 'https://odlixmkutxtlerervdix.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_oavycLnNmeI5CQITmCQAQw_i20qiAvo';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let isStaff = false;
 
 function toggleLoginStaff() {
