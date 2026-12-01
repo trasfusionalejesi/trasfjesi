@@ -527,6 +527,9 @@ a.feature-card:hover .card-cta {
 /* ===== 1. RIDUZIONE ALTEZZA FOOTER ===== */
 /* Rende il footer basso solo quanto basta per contenere il testo */
 .glass-footer {
+display: flex;
+  justify-content: space-between; /* Estremo sinistro, centro, estremo destro */
+  align-items: center; /* Allinea i testi verticalmente */
     padding: 0.75rem 5% !important;
     background: #ffffff; /* Sfondo bianco pulito attaccato alle onde */
     border-top: 1px solid #e2e8f0;
@@ -1273,9 +1276,10 @@ a.feature-card:hover .card-cta {
 
            <div class="nav-actions">
         <a href="files/sosp.html" class="nav-btn secondary">Criteri Donazioni</a>
-       <button type="button" class="nav-btn primary" onclick="apriParlaConNoi()">
+       <a href="files/parla-con-noi.html" class="nav-btn primary">
   Parla con noi
-</button>
+</a>
+
       </div>
     </div>
   </div>
@@ -1390,7 +1394,7 @@ a.feature-card:hover .card-cta {
           <div class="feature-card-body">
             <h3 class="feature-title">Laboratorio</h3>
             <p class="feature-text">
-              RDiagnostica immunoematologica, determinazione gruppi sanguigni, ricerca anticorpi e validazione biologica.
+              Diagnostica immunoematologica, determinazione gruppi sanguigni, ricerca anticorpi e validazione biologica.
             </p>
             <span class="card-cta">Scopri di più →</span>
           </div>
@@ -1411,15 +1415,14 @@ a.feature-card:hover .card-cta {
 
       </div>
 
-      <!-- 4. Card Orizzontale: Ambulatorio -->
+          <!-- 4. Card Orizzontale: Ambulatorio -->
       <a href="files/ambulatorio.html" class="feature-card horizontal-card">
-       
-		<div class="horizontal-card-img">
-  <video autoplay loop muted playsinline poster="images/bilancia2.jpg">
-    <source src="video-ambulatorio.webm" type="video/webm">
-    <source src="images/bilancia.mp4" type="video/mp4">
-  </video>
-</div>
+        <div class="horizontal-card-img">
+          <video autoplay loop muted playsinline poster="images/bilancia2.jpg">
+            <source src="video-ambulatorio.webm" type="video/webm">
+            <source src="images/bilancia.mp4" type="video/mp4">
+          </video>
+        </div>
         <div class="horizontal-card-body">
           <h3 class="feature-title">Ambulatorio Trasfusionale</h3>
           <p class="feature-text">
@@ -1429,9 +1432,63 @@ a.feature-card:hover .card-cta {
         </div>
       </a>
 
+      <!-- ========================================== -->
+      <!-- NUOVO BLOCCO: 3 Card inferiori cliccabili  -->
+      <!-- ========================================== -->
+           <!-- ========================================== -->
+      <!-- NUOVO BLOCCO: 3 Card inferiori cliccabili  -->
+      <!-- ========================================== -->
+      <div class="feature-grid" style="margin-top: 32px;">
+        
+        <!-- 1. Tempistiche e Conservazione Emocomponenti -->
+        <a href="files/conservazione-emocomponenti.html" class="feature-card">
+          <div class="feature-card-img">
+            <img src="images/conservazione.jpg" alt="Tempistiche e conservazione degli emocomponenti">
+          </div>
+          <div class="feature-card-body">
+            <h3 class="feature-title">Tempistiche e Conservazione Emocomponenti</h3>
+            <p class="feature-text">
+              Modalità di stoccaggio, catena del freddo, tempi di validità e condizioni di trasporto di globuli rossi, plasma e piastrine.
+            </p>
+            <span class="card-cta">Scopri di più →</span>
+          </div>
+        </a>
+
+        <!-- 2. Buon Uso del Sangue -->
+        <a href="files/buon-uso-sangue.html" class="feature-card">
+          <div class="feature-card-img">
+            <img src="images/buon-uso.jpg" alt="Comitato per il Buon Uso del Sangue">
+          </div>
+          <div class="feature-card-body">
+            <h3 class="feature-title">Buon Uso del Sangue</h3>
+            <p class="feature-text">
+              Linee guida per l'appropriatezza trasfusionale, Patient Blood Management (PBM), sicurezza del ricevente ed emovigilanza.
+            </p>
+            <span class="card-cta">Scopri di più →</span>
+          </div>
+        </a>
+
+        <!-- 3. Procedure Operative -->
+        <a href="files/procedure-operative.html" class="feature-card">
+          <div class="feature-card-img">
+            <img src="images/procedure.jpg" alt="Procedure operative del Servizio Trasfusionale">
+          </div>
+          <div class="feature-card-body">
+            <h3 class="feature-title">Procedure Operative</h3>
+            <p class="feature-text">
+              Protocolli clinici e tecnici per la richiesta di emocomponenti, l'identificazione del paziente e la gestione delle urgenze.
+            </p>
+            <span class="card-cta">Scopri di più →</span>
+          </div>
+        </a>
+
+      </div>
+
+
     </div>
   </section>
 </main>
+
 
 
 
@@ -1450,7 +1507,7 @@ viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
 </svg>
 <!--Header ends-->
     <footer class="glass-footer">
-       
+       <img src="images/io.png" alt="Descrizione dell'immagine">
         <div class="footer-bottom">
             <p class="copyright">© 2026 IG Jesi UO. All rights reserved.</p>
            
@@ -1556,49 +1613,5 @@ viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
 </div>
 
 
-<script>
-  function apriModal(id) {
-    const modal = document.getElementById(id);
-    if (modal) {
-      modal.classList.add('active');
-      document.body.style.overflow = 'hidden'; // Blocca lo scorrimento della pagina sotto
-    }
-  }
-
-  function chiudiModal(id) {
-    const modal = document.getElementById(id);
-    if (modal) {
-      modal.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-  }
-
-  // Chiude cliccando fuori dal riquadro bianco
-  function chiudiModalSfondo(event, id) {
-    if (event.target.id === id) {
-      chiudiModal(id);
-    }
-  }
-
-  // Chiude premendo il tasto ESC sulla tastiera
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-      document.querySelectorAll('.modal-overlay.active').forEach(m => {
-        m.classList.remove('active');
-      });
-      document.body.style.overflow = '';
-    }
-  });
-</script>
-<script>
-  function apriParlaConNoi() {
-    const details = document.getElementById('details-parla');
-    const card = document.getElementById('accordion-parla');
-    if (details && card) {
-      details.open = true;
-      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-</script>
 </body>
 </html>
