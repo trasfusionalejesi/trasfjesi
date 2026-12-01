@@ -391,19 +391,21 @@
 <!-- ACCESSO RISERVATO STAFF (in fondo alla pagina) -->
 <div class="staff-bar">
   <div id="staffLoginBox">
-    <button type="button" class="btn-staff-link" onclick="mostraFormLogin()">🔒 Accesso Staff</button>
-    <form id="staffLoginForm" style="display:none; margin-top: 10px;" class="staff-inline-form">
-      <input type="email" id="staffEmail" placeholder="Email Staff" required>
-      <input type="password" id="staffPassword" placeholder="Password" required>
+    <button type="button" class="btn-staff-link" onclick="toggleLoginStaff()">🔒 Accesso Staff</button>
+    
+    <form id="staffLoginForm" style="display: none; margin-top: 10px; gap: 8px; justify-content: flex-end; flex-wrap: wrap;">
+      <input type="email" id="staffEmail" placeholder="Email Staff" required style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px;">
+      <input type="password" id="staffPassword" placeholder="Password" required style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px;">
       <button type="submit" class="nav-btn primary" style="padding: 8px 16px; font-size: 0.85rem;">Entra</button>
     </form>
   </div>
 
-  <div id="staffLoggedBox" style="display:none;">
+  <div id="staffLoggedBox" style="display: none;">
     <span class="staff-badge-ok">✅ Modalità Staff attiva</span>
     <button type="button" class="btn-staff-link" onclick="esciStaff()">Esci</button>
   </div>
 </div>
+
 
       </div>
     </section>
@@ -416,6 +418,14 @@
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
    let isStaff = false;
+function toggleLoginStaff() {
+  const formLogin = document.getElementById('staffLoginForm');
+  if (formLogin.style.display === 'none' || formLogin.style.display === '') {
+    formLogin.style.display = 'flex';
+  } else {
+    formLogin.style.display = 'none';
+  }
+}
 
   document.addEventListener('DOMContentLoaded', async () => {
     const form = document.getElementById('bachecaForm');
