@@ -177,6 +177,98 @@
         grid-template-columns: 1fr;
       }
     }
+	
+	.staff-bar {
+  margin-top: 30px;
+  text-align: right;
+  font-size: 0.85rem;
+}
+.btn-staff-link {
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 0.85rem;
+}
+.staff-inline-form {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.staff-inline-form input {
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+.staff-badge-ok {
+  color: #15803d;
+  font-weight: 600;
+  margin-right: 12px;
+}
+.btn-elimina {
+  background-color: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+  font-size: 0.78rem;
+  padding: 3px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 10px;
+  font-weight: 600;
+}
+.btn-elimina:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+/* Stile del riquadro di risposta dello Staff */
+.staff-reply-box {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background-color: #ffffff;
+  border-left: 3px solid #0284c7;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.staff-reply-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0369a1;
+  background-color: #e0f2fe;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-bottom: 6px;
+}
+
+.staff-reply-text {
+  font-size: 0.92rem;
+  color: #1e293b;
+  margin: 0;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.btn-rispondi {
+  background-color: #e0f2fe;
+  border: 1px solid #7dd3fc;
+  color: #0369a1;
+  font-size: 0.78rem;
+  padding: 3px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 8px;
+  font-weight: 600;
+}
+
+.btn-rispondi:hover {
+  background-color: #0284c7;
+  color: #ffffff;
+}
+
   </style>
 </head>
 <body>
@@ -296,96 +388,188 @@
             </div>
           </div>
         </div>
+<!-- ACCESSO RISERVATO STAFF (in fondo alla pagina) -->
+<div class="staff-bar">
+  <div id="staffLoginBox">
+    <button type="button" class="btn-staff-link" onclick="mostraFormLogin()">🔒 Accesso Staff</button>
+    <form id="staffLoginForm" style="display:none; margin-top: 10px;" class="staff-inline-form">
+      <input type="email" id="staffEmail" placeholder="Email Staff" required>
+      <input type="password" id="staffPassword" placeholder="Password" required>
+      <button type="submit" class="nav-btn primary" style="padding: 8px 16px; font-size: 0.85rem;">Entra</button>
+    </form>
+  </div>
+
+  <div id="staffLoggedBox" style="display:none;">
+    <span class="staff-badge-ok">✅ Modalità Staff attiva</span>
+    <button type="button" class="btn-staff-link" onclick="esciStaff()">Esci</button>
+  </div>
+</div>
 
       </div>
     </section>
   </main>
 
   <!-- SCRIPT SUPABASE -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    // INCOLLA QUI I TUOI DUE CODICI DI SUPABASE 
-    const SUPABASE_URL = 'https://odlixmkutxtlerervdix.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_oavycLnNmeI5CQITmCQAQw_i20qiAvo';
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+<script>
+  const SUPABASE_URL = 'https://odlixmkutxtlerervdix.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_oavycLnNmeI5CQITmCQAQw_i20qiAvo';
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const form = document.getElementById('bachecaForm');
-      const listaMessaggi = document.getElementById('listaMessaggi');
-      const contatore = document.getElementById('contatoreMessaggi');
+   let isStaff = false;
 
-      function escapeHTML(str) {
-        if (!str) return '';
-        return str.replace(/[&<>'"]/g, tag => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-        }[tag]));
-      }
+  document.addEventListener('DOMContentLoaded', async () => {
+    const form = document.getElementById('bachecaForm');
+    const listaMessaggi = document.getElementById('listaMessaggi');
+    const contatore = document.getElementById('contatoreMessaggi');
+    const staffLoginForm = document.getElementById('staffLoginForm');
 
-      async function caricaMessaggi() {
-        const { data, error } = await db
-          .from('messaggi')
-          .select('*')
-          .order('created_at', { ascending: false });
+    function escapeHTML(str) {
+      if (!str) return '';
+      return str.replace(/[&<>'"]/g, tag => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+      }[tag]));
+    }
 
-        if (error) {
-  listaMessaggi.innerHTML = '<p class="nessun-messaggio">Motivo errore Supabase: ' + error.message + ' (Codice: ' + error.code + ')</p>';
-  return;
-}
-
-        contatore.textContent = data.length;
-
-        if (data.length === 0) {
-          listaMessaggi.innerHTML = '<p class="nessun-messaggio">Nessun messaggio presente. Scrivi tu il primo!</p>';
-          return;
-        }
-
-        listaMessaggi.innerHTML = data.map(msg => {
-          const dataFormattata = new Date(msg.created_at).toLocaleString('it-IT', {
-            day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
-          });
-
-          return `
-            <div class="messaggio-item">
-              <div class="messaggio-header">
-                <div>
-                  <span class="messaggio-autore">${escapeHTML(msg.autore)}</span>
-                  ${msg.ruolo ? `<span class="messaggio-ruolo">${escapeHTML(msg.ruolo)}</span>` : ''}
-                </div>
-                <span class="messaggio-data">${dataFormattata}</span>
-              </div>
-              <p class="messaggio-testo">${escapeHTML(msg.testo)}</p>
-            </div>
-          `;
-        }).join('');
-      }
-
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const btn = form.querySelector('button[type="submit"]');
-        btn.disabled = true;
-        btn.textContent = 'Invio in corso...';
-
-        const autore = document.getElementById('autore').value.trim();
-        const ruolo = document.getElementById('ruolo').value.trim();
-        const testo = document.getElementById('testoMessaggio').value.trim();
-
-        const { error } = await db
-          .from('messaggi')
-          .insert([{ autore, ruolo, testo }]);
-
-        btn.disabled = false;
-        btn.textContent = 'Pubblica Messaggio →';
-
-        if (!error) {
-          form.reset();
-          caricaMessaggi();
-        } else {
-          alert('Errore durante l\'invio. Verifica la connessione o le impostazioni di Supabase.');
-        }
-      });
-
+    async function verificaSessioneStaff() {
+      const { data: { session } } = await db.auth.getSession();
+      isStaff = !!session;
+      document.getElementById('staffLoginBox').style.display = isStaff ? 'none' : 'block';
+      document.getElementById('staffLoggedBox').style.display = isStaff ? 'block' : 'none';
       caricaMessaggi();
+    }
+
+    async function caricaMessaggi() {
+      const { data, error } = await db
+        .from('messaggi')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        listaMessaggi.innerHTML = '<p class="nessun-messaggio">Errore nel caricamento: ' + error.message + '</p>';
+        return;
+      }
+
+      contatore.textContent = data.length;
+
+      if (data.length === 0) {
+        listaMessaggi.innerHTML = '<p class="nessun-messaggio">Nessun messaggio presente. Scrivi tu il primo!</p>';
+        return;
+      }
+
+      listaMessaggi.innerHTML = data.map(msg => {
+        const dataFormattata = new Date(msg.created_at).toLocaleString('it-IT', {
+          day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+
+        const bottoniStaff = isStaff 
+          ? `<button type="button" class="btn-rispondi" onclick="rispondiMessaggio(${msg.id})">Rispondi</button>
+             <button type="button" class="btn-elimina" onclick="eliminaMessaggio(${msg.id})">Elimina</button>` 
+          : '';
+
+        const bloccoRisposta = msg.risposta 
+          ? `<div class="staff-reply-box">
+               <span class="staff-reply-badge">🏥 Risposta del Servizio Trasfusionale</span>
+               <p class="staff-reply-text">${escapeHTML(msg.risposta)}</p>
+             </div>` 
+          : '';
+
+        return `
+          <div class="messaggio-item">
+            <div class="messaggio-header">
+              <div>
+                <span class="messaggio-autore">${escapeHTML(msg.autore)}</span>
+                ${msg.ruolo ? `<span class="messaggio-ruolo">${escapeHTML(msg.ruolo)}</span>` : ''}
+              </div>
+              <div>
+                <span class="messaggio-data">${dataFormattata}</span>
+                ${bottoniStaff}
+              </div>
+            </div>
+            <p class="messaggio-testo">${escapeHTML(msg.testo)}</p>
+            ${bloccoRisposta}
+          </div>
+        `;
+      }).join('');
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Invio in corso...';
+
+      const autore = document.getElementById('autore').value.trim();
+      const ruolo = document.getElementById('ruolo').value.trim();
+      const testo = document.getElementById('testoMessaggio').value.trim();
+
+      const { error } = await db.from('messaggi').insert([{ autore, ruolo, testo }]);
+
+      btn.disabled = false;
+      btn.textContent = 'Pubblica Messaggio →';
+
+      if (!error) {
+        form.reset();
+        caricaMessaggi();
+      } else {
+        alert('Errore durante l\'invio: ' + error.message);
+      }
     });
-  </script>
+
+    staffLoginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('staffEmail').value.trim();
+      const password = document.getElementById('staffPassword').value;
+
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error) {
+        alert('Credenziali non valide: ' + error.message);
+      } else {
+        staffLoginForm.reset();
+        staffLoginForm.style.display = 'none';
+        verificaSessioneStaff();
+      }
+    });
+
+    window.mostraFormLogin = () => {
+      staffLoginForm.style.display = staffLoginForm.style.display === 'none' ? 'flex' : 'none';
+    };
+
+    window.esciStaff = async () => {
+      await db.auth.signOut();
+      verificaSessioneStaff();
+    };
+
+    window.rispondiMessaggio = async (id) => {
+      const testoRisposta = prompt('Scrivi la risposta ufficiale del Servizio Trasfusionale (lascia vuoto e premi OK per rimuoverla):');
+      if (testoRisposta === null) return;
+
+      const valoreDaSalvare = testoRisposta.trim() === '' ? null : testoRisposta.trim();
+
+      const { error } = await db
+        .from('messaggi')
+        .update({ risposta: valoreDaSalvare })
+        .eq('id', id);
+
+      if (!error) {
+        caricaMessaggi();
+      } else {
+        alert('Errore durante il salvataggio della risposta: ' + error.message);
+      }
+    };
+
+    window.eliminaMessaggio = async (id) => {
+      if (!confirm('Vuoi davvero eliminare questo messaggio?')) return;
+      const { error } = await db.from('messaggi').delete().eq('id', id);
+      if (!error) {
+        caricaMessaggi();
+      } else {
+        alert('Errore durante la cancellazione: ' + error.message);
+      }
+    };
+
+    verificaSessioneStaff();
+  });
+</script>
+
 </body>
 </html>
