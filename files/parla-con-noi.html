@@ -417,7 +417,8 @@
   const SUPABASE_KEY = 'sb_publishable_oavycLnNmeI5CQITmCQAQw_i20qiAvo';
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-   let isStaff = false;
+let isStaff = false;
+
 function toggleLoginStaff() {
   const formLogin = document.getElementById('staffLoginForm');
   if (formLogin.style.display === 'none' || formLogin.style.display === '') {
@@ -427,158 +428,157 @@ function toggleLoginStaff() {
   }
 }
 
-  document.addEventListener('DOMContentLoaded', async () => {
-    const form = document.getElementById('bachecaForm');
-    const listaMessaggi = document.getElementById('listaMessaggi');
-    const contatore = document.getElementById('contatoreMessaggi');
-    const staffLoginForm = document.getElementById('staffLoginForm');
+document.addEventListener('DOMContentLoaded', async () => {
+  const form = document.getElementById('bachecaForm');
+  const listaMessaggi = document.getElementById('listaMessaggi');
+  const contatore = document.getElementById('contatoreMessaggi');
+  const staffLoginForm = document.getElementById('staffLoginForm');
 
-    function escapeHTML(str) {
-      if (!str) return '';
-      return str.replace(/[&<>'"]/g, tag => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-      }[tag]));
+  function escapeHTML(str) {
+    if (!str) return '';
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, String.fromCharCode(38, 35, 51, 57, 59));
+  }
+
+  async function verificaSessioneStaff() {
+    const { data: { session } } = await db.auth.getSession();
+    isStaff = !!session;
+    document.getElementById('staffLoginBox').style.display = isStaff ? 'none' : 'block';
+    document.getElementById('staffLoggedBox').style.display = isStaff ? 'block' : 'none';
+    caricaMessaggi();
+  }
+
+  async function caricaMessaggi() {
+    const { data, error } = await db
+      .from('messaggi')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      listaMessaggi.innerHTML = '<p class="nessun-messaggio">Errore nel caricamento: ' + error.message + '</p>';
+      return;
     }
 
-    async function verificaSessioneStaff() {
-      const { data: { session } } = await db.auth.getSession();
-      isStaff = !!session;
-      document.getElementById('staffLoginBox').style.display = isStaff ? 'none' : 'block';
-      document.getElementById('staffLoggedBox').style.display = isStaff ? 'block' : 'none';
-      caricaMessaggi();
+    contatore.textContent = data.length;
+
+    if (data.length === 0) {
+      listaMessaggi.innerHTML = '<p class="nessun-messaggio">Nessun messaggio presente. Scrivi tu il primo!</p>';
+      return;
     }
 
-    async function caricaMessaggi() {
-      const { data, error } = await db
-        .from('messaggi')
-        .select('*')
-        .order('created_at', { ascending: false });
+    listaMessaggi.innerHTML = data.map(msg => {
+      const dataFormattata = new Date(msg.created_at).toLocaleString('it-IT', {
+        day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
 
-      if (error) {
-        listaMessaggi.innerHTML = '<p class="nessun-messaggio">Errore nel caricamento: ' + error.message + '</p>';
-        return;
-      }
+      const bottoniStaff = isStaff 
+        ? `<button type="button" class="btn-rispondi" onclick="rispondiMessaggio(${msg.id})">Rispondi</button>
+           <button type="button" class="btn-elimina" onclick="eliminaMessaggio(${msg.id})">Elimina</button>` 
+        : '';
 
-      contatore.textContent = data.length;
+      const bloccoRisposta = msg.risposta 
+        ? `<div class="staff-reply-box">
+             <span class="staff-reply-badge">🏥 Risposta del Servizio Trasfusionale</span>
+             <p class="staff-reply-text">${escapeHTML(msg.risposta)}</p>
+           </div>` 
+        : '';
 
-      if (data.length === 0) {
-        listaMessaggi.innerHTML = '<p class="nessun-messaggio">Nessun messaggio presente. Scrivi tu il primo!</p>';
-        return;
-      }
-
-      listaMessaggi.innerHTML = data.map(msg => {
-        const dataFormattata = new Date(msg.created_at).toLocaleString('it-IT', {
-          day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
-        });
-
-        const bottoniStaff = isStaff 
-          ? `<button type="button" class="btn-rispondi" onclick="rispondiMessaggio(${msg.id})">Rispondi</button>
-             <button type="button" class="btn-elimina" onclick="eliminaMessaggio(${msg.id})">Elimina</button>` 
-          : '';
-
-        const bloccoRisposta = msg.risposta 
-          ? `<div class="staff-reply-box">
-               <span class="staff-reply-badge">🏥 Risposta del Servizio Trasfusionale</span>
-               <p class="staff-reply-text">${escapeHTML(msg.risposta)}</p>
-             </div>` 
-          : '';
-
-        return `
-          <div class="messaggio-item">
-            <div class="messaggio-header">
-              <div>
-                <span class="messaggio-autore">${escapeHTML(msg.autore)}</span>
-                ${msg.ruolo ? `<span class="messaggio-ruolo">${escapeHTML(msg.ruolo)}</span>` : ''}
-              </div>
-              <div>
-                <span class="messaggio-data">${dataFormattata}</span>
-                ${bottoniStaff}
-              </div>
+      return `
+        <div class="messaggio-item">
+          <div class="messaggio-header">
+            <div>
+              <span class="messaggio-autore">${escapeHTML(msg.autore)}</span>
+              ${msg.ruolo ? `<span class="messaggio-ruolo">${escapeHTML(msg.ruolo)}</span>` : ''}
             </div>
-            <p class="messaggio-testo">${escapeHTML(msg.testo)}</p>
-            ${bloccoRisposta}
+            <div>
+              <span class="messaggio-data">${dataFormattata}</span>
+              ${bottoniStaff}
+            </div>
           </div>
-        `;
-      }).join('');
+          <p class="messaggio-testo">${escapeHTML(msg.testo)}</p>
+          ${bloccoRisposta}
+        </div>
+      `;
+    }).join('');
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Invio in corso...';
+
+    const autore = document.getElementById('autore').value.trim();
+    const ruolo = document.getElementById('ruolo').value.trim();
+    const testo = document.getElementById('testoMessaggio').value.trim();
+
+    const { error } = await db.from('messaggi').insert([{ autore, ruolo, testo }]);
+
+    btn.disabled = false;
+    btn.textContent = 'Pubblica Messaggio →';
+
+    if (!error) {
+      form.reset();
+      caricaMessaggi();
+    } else {
+      alert('Errore durante l\'invio: ' + error.message);
     }
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = form.querySelector('button[type="submit"]');
-      btn.disabled = true;
-      btn.textContent = 'Invio in corso...';
-
-      const autore = document.getElementById('autore').value.trim();
-      const ruolo = document.getElementById('ruolo').value.trim();
-      const testo = document.getElementById('testoMessaggio').value.trim();
-
-      const { error } = await db.from('messaggi').insert([{ autore, ruolo, testo }]);
-
-      btn.disabled = false;
-      btn.textContent = 'Pubblica Messaggio →';
-
-      if (!error) {
-        form.reset();
-        caricaMessaggi();
-      } else {
-        alert('Errore durante l\'invio: ' + error.message);
-      }
-    });
-
-    staffLoginForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('staffEmail').value.trim();
-      const password = document.getElementById('staffPassword').value;
-
-      const { error } = await db.auth.signInWithPassword({ email, password });
-      if (error) {
-        alert('Credenziali non valide: ' + error.message);
-      } else {
-        staffLoginForm.reset();
-        staffLoginForm.style.display = 'none';
-        verificaSessioneStaff();
-      }
-    });
-
-    window.mostraFormLogin = () => {
-      staffLoginForm.style.display = staffLoginForm.style.display === 'none' ? 'flex' : 'none';
-    };
-
-    window.esciStaff = async () => {
-      await db.auth.signOut();
-      verificaSessioneStaff();
-    };
-
-    window.rispondiMessaggio = async (id) => {
-      const testoRisposta = prompt('Scrivi la risposta ufficiale del Servizio Trasfusionale (lascia vuoto e premi OK per rimuoverla):');
-      if (testoRisposta === null) return;
-
-      const valoreDaSalvare = testoRisposta.trim() === '' ? null : testoRisposta.trim();
-
-      const { error } = await db
-        .from('messaggi')
-        .update({ risposta: valoreDaSalvare })
-        .eq('id', id);
-
-      if (!error) {
-        caricaMessaggi();
-      } else {
-        alert('Errore durante il salvataggio della risposta: ' + error.message);
-      }
-    };
-
-    window.eliminaMessaggio = async (id) => {
-      if (!confirm('Vuoi davvero eliminare questo messaggio?')) return;
-      const { error } = await db.from('messaggi').delete().eq('id', id);
-      if (!error) {
-        caricaMessaggi();
-      } else {
-        alert('Errore durante la cancellazione: ' + error.message);
-      }
-    };
-
-    verificaSessioneStaff();
   });
+
+  staffLoginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('staffEmail').value.trim();
+    const password = document.getElementById('staffPassword').value;
+
+    const { error } = await db.auth.signInWithPassword({ email, password });
+    if (error) {
+      alert('Credenziali non valide: ' + error.message);
+    } else {
+      staffLoginForm.reset();
+      staffLoginForm.style.display = 'none';
+      verificaSessioneStaff();
+    }
+  });
+
+  window.esciStaff = async () => {
+    await db.auth.signOut();
+    verificaSessioneStaff();
+  };
+
+  window.rispondiMessaggio = async (id) => {
+    const testoRisposta = prompt('Scrivi la risposta ufficiale del Servizio Trasfusionale (lascia vuoto e premi OK per rimuoverla):');
+    if (testoRisposta === null) return;
+
+    const valoreDaSalvare = testoRisposta.trim() === '' ? null : testoRisposta.trim();
+
+    const { error } = await db
+      .from('messaggi')
+      .update({ risposta: valoreDaSalvare })
+      .eq('id', id);
+
+    if (!error) {
+      caricaMessaggi();
+    } else {
+      alert('Errore durante il salvataggio della risposta: ' + error.message);
+    }
+  };
+
+  window.eliminaMessaggio = async (id) => {
+    if (!confirm('Vuoi davvero eliminare questo messaggio?')) return;
+    const { error } = await db.from('messaggi').delete().eq('id', id);
+    if (!error) {
+      caricaMessaggi();
+    } else {
+      alert('Errore durante la cancellazione: ' + error.message);
+    }
+  };
+
+  verificaSessioneStaff();
+});
 </script>
 
 </body>
