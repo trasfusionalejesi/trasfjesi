@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Procedure Operative - Trasfusionale Jesi</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .showcase-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 75%; z-index: 0; }
+    .proc-section-title { font-size: 1.05rem; font-weight: 700; color: var(--primary-color, #ba2d29); margin: 22px 0 10px 0; padding-bottom: 6px; border-bottom: 1px solid rgba(186, 45, 41, 0.18); }
+    .proc-section-title:first-child { margin-top: 4px; }
+    .proc-subtitle { font-size: 0.95rem; font-weight: 700; color: #1e293b; margin: 14px 0 6px 0; }
+    .proc-list { margin: 8px 0 14px 0; padding-left: 20px; color: #334155; line-height: 1.6; }
+    .proc-list li { margin-bottom: 6px; }
+    .proc-alert { background: rgba(186, 45, 41, 0.07); border-left: 4px solid #ba2d29; padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 14px 0; color: #1e293b; font-size: 0.92rem; line-height: 1.55; }
+    .proc-info { background: rgba(14, 116, 144, 0.07); border-left: 4px solid #0e7490; padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 14px 0; color: #1e293b; font-size: 0.92rem; line-height: 1.55; }
+    .proc-table-wrapper { overflow-x: auto; margin: 14px 0; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.3); }
+    .proc-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: #ffffff; }
+    .proc-table th { background: #ba2d29; color: #ffffff; text-align: left; padding: 10px 14px; font-weight: 600; }
+    .proc-table td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+    .proc-table tr:last-child td { border-bottom: none; }
+    .semaforo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0 16px 0; }
+    .semaforo-box { padding: 12px 14px; border-radius: 10px; background: #ffffff; border: 1px solid #e2e8f0; font-size: 0.9rem; line-height: 1.5; }
+    .semaforo-box.verde { border-left: 5px solid #16a34a; }
+    .semaforo-box.giallo { border-left: 5px solid #eab308; }
+    .semaforo-box.rosso { border-left: 5px solid #dc2626; }
+    .urgentissima-card { border: 1.5px solid rgba(186, 45, 41, 0.45) !important; background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(254, 242, 242, 0.92)) !important; }
+  </style>
+</head>
+<body id="top">
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../images/logo.png" alt="Logo Trasfusionale Jesi" class="logo-img">
+      <span class="logo-text">Trasfusionale Jesi</span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Apri menu">
+      <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+    </button>
+    <div class="nav-menu" id="navMenu">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="donazione.html" class="nav-link">Donazione</a></li>
+        <li class="nav-item"><a href="laboratorio.html" class="nav-link">Laboratorio</a></li>
+        <li class="nav-item"><a href="emoderivati.html" class="nav-link">Emoderivati</a></li>
+        <li class="nav-item"><a href="ambulatorio.html" class="nav-link">Ambulatorio</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="buon-uso-sangue.html" class="nav-btn secondary">Buon Uso del Sangue</a>
+        <a href="contatti.html" class="nav-btn primary">Contatti e Orari</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+  <section class="hero-section showcase">
+   <video class="showcase-video" autoplay loop muted playsinline poster="anteprima-hero.jpg">
+    <source src="../images/donLL.webm" type="video/webm">
+    <!-- Facoltativo: tieni anche l'mp4 sotto se vuoi compatibilità con vecchi iPhone -->
+    <source src="../images/centrifuga.mp4" type="video/mp4">
+  </video>
+    <div class="hero-container showcase-content">
+      <span class="hero-badge">Qualità e Sicurezza Trasfusionale • Jesi</span>
+      <h1>Procedure Operative</h1>
+      <p>Istruzioni operative standard (SOP / IL) per l'accettazione delle richieste, la valutazione di appropriatezza, l'assegnazione, la trasfusione adulto e pediatrica e la gestione delle emergenze.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="content-container">
+      <div class="feature-grid">
+        <!-- 1. Card Accettazione -->
+        <div class="feature-card">
+          <div class="feature-card-body">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="feature-title">1. Accettazione Richieste</h3>
+            <p class="feature-text">Verifica congruità richiesta/provetta, accettazione TMM Reparti o cartacea, doppia determinazione gruppo AB0/Rh e criteri T&amp;S / RAI.</p>
+            <div class="schedule-window">
+              <div class="schedule-row"><strong>Gruppo AB0/Rh:</strong><span>2 prelievi tempi diversi</span></div>
+              <div class="schedule-row"><strong>Validità T&amp;S:</strong><span>72 ore (90 gg pre-ricovero)</span></div>
+            </div>
+            <div class="card-footer-btn"><button type="button" class="nav-btn primary" onclick="apriProcedura('acc-accettazione')">Apri Procedura ↓</button></div>
+          </div>
+        </div>
+
+        <!-- 2. Card Assegnazione -->
+        <div class="feature-card">
+          <div class="feature-card-body">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="7" y1="7" x2="7.01" y2="7" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="feature-title">2. Modalità Assegnazione</h3>
+            <p class="feature-text">Assegnazione in T&amp;S o con Prove Crociate di Compatibilità (OrthoVision), barcode check obbligatorio, etichettatura e conservazione codini.</p>
+            <div class="schedule-window">
+              <div class="schedule-row"><strong>Codini sacche:</strong><span>Emoteca dedicata per 7 gg</span></div>
+              <div class="schedule-row"><strong>Unità irradiate:</strong><span>Entro 28 gg (24h neonati)</span></div>
+            </div>
+            <div class="card-footer-btn"><button type="button" class="nav-btn primary" onclick="apriProcedura('acc-assegnazione')">Apri Procedura ↓</button></div>
+          </div>
+        </div>
+
+        <!-- 3. Card Valutazione di Appropriatezza -->
+        <div class="feature-card">
+          <div class="feature-card-body">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-width="2" stroke-linejoin="round"/><polyline points="14 2 14 8 20 8" stroke-width="2" stroke-linejoin="round"/><path d="M9 15l2 2 4-4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="feature-title">3. Valutazione Appropriatezza</h3>
+            <p class="feature-text">Convalida medica obbligatoria su emocomponenti e farmaci plasmaderivati (IVIG, Albumina, Antitrombina III) secondo linee guida SIMTI/CNS.</p>
+            <div class="schedule-window">
+              <div class="schedule-row"><strong>Fuori BUS:</strong><span>Segnalazione ART3 / COBUS</span></div>
+              <div class="schedule-row"><strong>Plasmaderivati:</strong><span>Validazione TMM Farmaci</span></div>
+            </div>
+            <div class="card-footer-btn"><button type="button" class="nav-btn primary" onclick="apriProcedura('acc-appropriatezza')">Apri Procedura ↓</button></div>
+          </div>
+        </div>
+        <!-- 4. Card Trasfusione Adulto -->
+        <div class="feature-card">
+          <div class="feature-card-body">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="feature-title">4. Trasfusione Adulto</h3>
+            <p class="feature-text">Consenso informato, braccialetto identificativo, doppio controllo al letto del paziente, deflussore 200 µm, velocità d'infusione e sorveglianza.</p>
+            <div class="schedule-window">
+              <div class="schedule-row"><strong>Inizio infusione:</strong><span>Entro 30 min dal ritiro</span></div>
+              <div class="schedule-row"><strong>Sorveglianza:</strong><span>Stretta nei primi 15–20 min</span></div>
+            </div>
+            <div class="card-footer-btn"><button type="button" class="nav-btn primary" onclick="apriProcedura('acc-trasfusione-adulto')">Apri Procedura ↓</button></div>
+          </div>
+        </div>
+
+        <!-- 5. Card Trasfusione Pediatrica -->
+        <div class="feature-card">
+          <div class="feature-card-body">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="feature-title">5. Trasfusione Pediatrica</h3>
+            <p class="feature-text">Scelta emocomponente Rh/Kell compatibile e CMV-safe, crossmatch su siero materno/neonatale, invio ad Ancona per aliquote ed irradiazione.</p>
+            <div class="schedule-window">
+              <div class="schedule-row"><strong>Dose standard:</strong><span>10–15 ml/kg di peso</span></div>
+              <div class="schedule-row"><strong>Irradiazione:</strong><span>Sacche ≤ 5 gg (uso entro 24h)</span></div>
+            </div>
+            <div class="card-footer-btn"><button type="button" class="nav-btn primary" onclick="apriProcedura('acc-trasfusione-pediatrica')">Apri Procedura ↓</button></div>
+          </div>
+        </div>
+
+        <!-- 6. Card Black-out -->
+        <div class="feature-card">
+          <div class="feature-card-body">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="feature-title">6. Black-out e Emergenze IT</h3>
+            <p class="feature-text">Continuità operativa in caso di interruzione rete/VPN, guasto analizzatore Vision/Ortho Optix o blocco del gestionale SGI TMM.</p>
+            <div class="schedule-window">
+              <div class="schedule-row"><strong>Richieste:</strong><span>Modulistica cartacea + CED</span></div>
+              <div class="schedule-row"><strong>Convalida DM:</strong><span>Foto referti via WhatsApp</span></div>
+            </div>
+            <div class="card-footer-btn"><button type="button" class="nav-btn primary" onclick="apriProcedura('acc-blackout')">Apri Procedura ↓</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Card Orizzontale in Evidenza: Urgentissima -->
+      <div class="feature-card info-detail-box urgentissima-card">
+        <div class="feature-card-body">
+          <span class="section-badge" style="background: rgba(186, 45, 41, 0.14); color: #ba2d29;">Emergenza Trasfusionale • SPR01.8SOP01</span>
+          <h2 class="detail-title">7. Richiesta Trasfusionale Urgentissima</h2>
+          <p class="feature-text">
+            Protocollo d'emergenza per pazienti in <strong>imminente pericolo di vita</strong> quando non è possibile attendere i tempi dei test pre-trasfusionali: schema di assegnazione 0 Rh D negativo / AB, gestione in orario presidiato e accesso alle emoteche dedicate (Jesi, Senigallia, Fabriano).
+          </p>
+          <div class="activity-columns">
+            <div class="activity-item activity-card-col">
+              <h4>Orario Presidiato</h4>
+              <p>Chiamata diretta al Servizio Trasfusionale e consegna immediata di emazie 0 Rh D neg (o 0 omo Rh) con tracciamento su TMM.</p>
+            </div>
+            <div class="activity-item activity-card-col">
+              <h4>Orario Non Presidiato</h4>
+              <p>Chiamata al Medico Reperibile via centralino e prelievo diretto dalle emoteche dedicate (PS Jesi, EM08 Senigallia, EM12B Fabriano).</p>
+            </div>
+            <div class="activity-item activity-card-col">
+              <h4>Obblighi Post-Prelievo</h4>
+              <p>Firma con data/ora sul registro emoteca, invio immediato provetta EDTA 6 ml al SIT e restituzione modello assegnazione compilato.</p>
+            </div>
+          </div>
+          <div class="card-footer-btn" style="margin-top: 18px;">
+            <button type="button" class="nav-btn primary" onclick="apriProcedura('acc-urgentissima')">Apri Procedura Urgentissima Completa ↓</button>
+          </div>
+        </div>
+      </div>
+      <!-- ACCORDION 1: ACCETTAZIONE RICHIESTE -->
+      <div class="feature-card info-detail-box" style="padding: 0; overflow: hidden;">
+        <details class="custom-accordion" id="acc-accettazione" style="border: none; border-radius: 0;">
+          <summary class="accordion-header" style="padding: clamp(20px, 3.5vw, 28px) clamp(24px, 4vw, 32px);">
+            <div>
+              <span class="section-badge" style="margin-bottom: 4px;">Procedura 01 • Accettazione</span>
+              <h3 class="feature-title" style="margin: 0;">Accettazione Richieste, Gruppo Sanguigno e RAI</h3>
+            </div>
+            <span class="accordion-icon">+</span>
+          </summary>
+
+             <div class="accordion-body">
+            <h4 class="proc-section-title">1.0 ACCETTAZIONE RICHIESTE</h4>
+            <p class="feature-text">Il TSLB deve:</p>
+            <ul class="proc-list">
+              <li>Verificare la congruità richiesta/provetta;</li>
+              <li>Verificare sulla provetta la firma del Responsabile del prelievo, i dati anagrafici del paziente (nome, cognome e data di nascita), la data e l’ora del prelievo;</li>
+              <li>Rinviare al reparto le richieste non corrette, comunicando la non conformità (<code>ALL07SPRO1.1SOP01</code>, vedere <code>PG02</code> Misurazioni, Analisi e Miglioramento);</li>
+              <li>In caso di richiesta urgente o urgentissima, seguire l’apposita procedura <code>SPRO1.7SOP01</code> e <code>SPRO1.8SOP01</code>;</li>
+              <li>In caso di richiesta urgente, stampare il marcatempo accettazione e farlo firmare all’operatore che consegna la richiesta (firma leggibile).</li>
+            </ul>
+
+            <h4 class="proc-section-title">1.1 ACCETTAZIONE RICHIESTA EFFETTUATA CON TMM REPARTI</h4>
+            <p class="feature-text">
+              Tutte le UU.OO. dei Presidi Ospedalieri di Jesi, Senigallia, Fabriano, le Lungodegenze post acuzie (DPA), le Residenze Sanitarie Assistenziali (RSA) dei Presidi Ospedalieri esterni e le Case di cura private sono collegate con le rispettive Medicine Trasfusionali mediante il programma TMM Reparti.
+            </p>
+            <p class="feature-text">
+              Il TSLB deve seguire la <code>IL01SPRO1.1SOP01</code> per accettare la richiesta effettuata mediante TMM Reparti.
+            </p>
+
+            <h4 class="proc-section-title">1.2 ACCETTAZIONE RICHIESTA CARTACEA</h4>
+            <p class="feature-text">
+              In caso di impossibilità ad effettuare richieste con TMM Reparti per blocco della rete telematica o problemi tecnici, può essere effettuata la richiesta cartacea, utilizzando i moduli appositi (<code>ALL02SPRO1.9SOP</code>, <code>ALL03SPRO1.9SOP1</code>, <code>ALL04SPRO1.9SOP1</code>).
+            </p>
+            <p class="feature-text">In tal caso, il Tecnico deve:</p>
+            <ul class="proc-list">
+              <li>verificare che i moduli di richiesta siano correttamente compilati con i seguenti dati:
+                <ol type="a" style="margin-top: 6px; padding-left: 20px;">
+                  <li>Anagrafica del paziente (cognome, nome e data di nascita);</li>
+                  <li>Storia immunoematologica del paziente (parti e/o aborti, trasfusioni);</li>
+                  <li>Diagnosi e indicazione clinica alla trasfusione;</li>
+                  <li>Numero di emocomponenti richiesti;</li>
+                  <li>Valori dei parametri da correggere (Hb, Hct, PLT, PT, PTT, INR);</li>
+                  <li>Grado di urgenza della richiesta;</li>
+                  <li>Eventuali trattamenti richiesti;</li>
+                  <li>Data ed ora di invio;</li>
+                  <li>Firma del Medico richiedente;</li>
+                  <li>Firma del Responsabile del prelievo.</li>
+                </ol>
+              </li>
+              <li>cercare il paziente nell’Archivio Pazienti di TMM.</li>
+            </ul>
+
+            <h5 class="proc-subtitle">1.2.1 Paziente presente nell’archivio di TMM</h5>
+            <p class="feature-text">Il Tecnico deve:</p>
+            <ul class="proc-list">
+              <li>aprire la scheda paziente: il “gruppo sanguigno” viene presentato di colore <strong>rosso</strong> nel caso in cui non ci sia nessuna determinazione di gruppo, <strong>giallo</strong> se ce n’è solo una, <strong>verde</strong> se ne sono presenti almeno due.</li>
+            </ul>
+
+            <div class="semaforo-grid">
+              <div class="semaforo-box verde">
+                <strong>I° e II° determinazione di gruppo effettuate:</strong><br>
+                Accettare la provetta per verifica di gruppo e Ricerca di Anticorpi Irregolari anti-eritrocitari (se T&amp;S scaduto).
+              </div>
+              <div class="semaforo-box giallo">
+                <strong>I° determinazione di gruppo effettuata:</strong><br>
+                Accettare la provetta per verifica di gruppo e Ricerca di Anticorpi Irregolari anti-eritrocitari (se T&amp;S scaduto). Il reperimento nel database di una pregressa tipizzazione coincidente esonera dalla seconda determinazione di gruppo, purché sia garantita la identificazione del paziente mediante l’esatta corrispondenza dei dati anagrafici (cognome, nome, data di nascita).
+              </div>
+              <div class="semaforo-box rosso">
+                <strong>Nessuna determinazione di gruppo effettuata:</strong><br>
+                Accettare la provetta per Ricerca di Anticorpi Irregolari anti-eritrocitari e tipizzazione AB0/Rh (I° prelievo). Consegnare al reparto la provetta con apposita dicitura <strong>II° prelievo</strong> per la verifica del gruppo ematico (II determinazione di gruppo) e con barcode identificativo del paziente.
+              </div>
+            </div>
+            <div class="proc-alert">
+              Il gruppo sanguigno AB0 Rh del paziente mai tipizzato deve essere determinato in due prelievi eseguiti in tempi diversi. La II° determinazione del gruppo è condizione indispensabile per l’assegnazione di CE (sia in T&amp;S che con Prove di Compatibilità), di Plasmasafe e di Concentrati Piastrinici. Ad ogni richiesta trasfusionale di CE deve essere effettuata la verifica di gruppo.
+            </div>
+
+            <ul class="proc-list">
+              <li>cliccare sull’icona <strong>Richiedi unità</strong> della palette paziente;</li>
+              <li>compilare la finestra <strong>Nuova richiesta unità</strong>, inserendo:
+                <ul style="margin-top: 4px; padding-left: 20px;">
+                  <li>il tipo (omologhe, pediatriche, autologhe) e il numero di unità richieste;</li>
+                  <li>il nome del Medico richiedente;</li>
+                  <li>il reparto;</li>
+                  <li>gli esami pretrasfusionali: valore dell’Hb per i CE; PT, PTT, INR per la richiesta di Plasma; numero delle PLT per la richiesta di PLT;</li>
+                </ul>
+              </li>
+              <li>In caso di intervento chirurgico, inserire il tipo e data dell’intervento.</li>
+              <li>Selezionare il grado di urgenza della richiesta: <strong>Non urgente – Urgente – Urgentissima</strong>.</li>
+            </ul>
+
+            <p class="feature-text">
+              Nel caso in cui il Pz abbia delle unità autologhe all’apertura della richiesta compare la scritta <em>“ci sono unità autologhe per questo paziente”</em>. Se sono già stati evidenziati anticorpi irregolari anti-eritrocitari clinicamente significativi derivanti da alloimmunizzazione, viene evidenziata la dicitura <strong>IMMUNIZZATO</strong>.
+            </p>
+            <p class="feature-text">
+              TMM genera automaticamente una richiesta esami “Immunoematologia” e stampa una serie di etichette barcode con il codice della richiesta:
+            </p>
+            <ul class="proc-list">
+              <li>attaccare una etichetta su ognuna delle due copie della richiesta, in alto a destra;</li>
+              <li>attaccare alla provetta l’etichetta “Immunoematologia” del profilo esami inserito automaticamente da TMM;</li>
+              <li>consegnare al personale del reparto la copia per il ritiro degli emocomponenti, da conservare nella cartella clinica del paziente.</li>
+            </ul>
+
+            <h5 class="proc-subtitle">1.2.2 Paziente non inserito in TMM</h5>
+            <ul class="proc-list">
+              <li>Cliccare <strong>nuovo paziente</strong> e inserire cognome, nome, data di nascita e sesso;</li>
+              <li>Compilare la scheda anagrafica;</li>
+              <li>Inserire la richiesta emocomponenti come sopra.</li>
+            </ul>
+            <div class="proc-info">
+              Per tutte le richieste di emocomponenti (emazie, plasma e PLT), è prevista la doppia determinazione del gruppo sanguigno AB0 e tipo Rh D del ricevente, su due diversi campioni prelevati in tempi diversi e la Ricerca degli Anticorpi Irregolari (RAI) anti-eritrocitari.
+            </div>
+
+            <h4 class="proc-section-title">2.0 DETERMINAZIONE DEL GRUPPO SANGUIGNO</h4>
+            <p class="feature-text">La I determinazione (profilo Interni 1 o profilo paziente non tipizzato) viene effettuata con:</p>
+            <ul class="proc-list">
+              <li>prova diretta, utilizzando anti-A, anti-B, anti-AB e anti-D;</li>
+              <li>indiretta, utilizzando emazie test A1, A2, B;</li>
+              <li>determinazione Rh con due diversi reagenti anti-D monoclonali che non rilevano il DVI parziale, al fine di evitare la attribuzione del tipo Rh D positivo a pazienti portatori della variante DVI, che se trasfusi con Rh D positivo, possono sviluppare una immunizzazione anti-D. I pazienti con D weak (Du) si considerano Rh D negativi a fini trasfusionali.</li>
+            </ul>
+            <p class="feature-text">
+              La II determinazione (Gruppo verifica o profilo Interni 2 o profilo paziente tipizzato) viene effettuata solo con prova diretta utilizzando anti-A, anti-B e anti-D, in assenza di una pregressa tipizzazione coincidente nel database.
+            </p>
+            <p class="feature-text">
+              Il T addetto all’Accettazione o quello di turno dovrà inserire la richiesta di fenotipo Rh completo e Kell, ove non inserita automaticamente da TMM, e assegnare CE compatibili, in caso di:
+            </p>
+            <ul class="proc-list">
+              <li>donne in età fertile;</li>
+              <li>età neonatale e pediatrica;</li>
+              <li>pazienti politrasfusi (oncologici, ematologici);</li>
+              <li>pazienti Rh D negativi non tipizzati per il fenotipo Rh.</li>
+            </ul>
+
+            <h4 class="proc-section-title">3.0 RICERCA DEGLI ANTICORPI IRREGOLARI</h4>
+            <h5 class="proc-subtitle">3.1 RAI NEGATIVA: ASSEGNAZIONE IN T&amp;S</h5>
+            <p class="feature-text">
+              Se la Ricerca degli Anticorpi Irregolari (RAI) anti-eritrocitari è negativa, si attiva automaticamente il T&amp;S.<br>
+              Il T&amp;S è valido <strong>90 giorni</strong> nel paziente non trasfuso, pre-ospedalizzato, in attesa di intervento chirurgico.<br>
+              Il T&amp;S è valido <strong>72 ore</strong> nei seguenti casi:
+            </p>
+            <ul class="proc-list">
+              <li>Paziente trasfuso negli ultimi 90 giorni;</li>
+              <li>Paziente in stato di gravidanza o che ha partorito/abortito da meno di 4 settimane;</li>
+              <li>Paziente con anamnesi trasfusionale incerta o non rilevabile.</li>
+            </ul>
+
+            <h5 class="proc-subtitle">3.2 RAI POSITIVA: ASSEGNAZIONE CON CROSSMATCH</h5>
+            <p class="feature-text">
+              Se la Ricerca degli Anticorpi Irregolari anti-eritrocitari (RAI) è positiva, non è possibile assegnare in T&amp;S e devono essere eseguite le Prove crociate di Compatibilità (PC). Le PC devono essere eseguite anche nei seguenti casi:
+            </p>
+            <ul class="proc-list">
+              <li>Pregressa alloimmunizzazione eritrocitaria (paziente IMMUNIZZATO);</li>
+              <li>Pazienti politrasfusi (&gt; 20 trasfusioni);</li>
+              <li>Pazienti affetti da Emoglobinopatie;</li>
+              <li>Neonati al secondo evento trasfusionale;</li>
+              <li>Allotrapianto di M.O. o di Cellule Staminali Emopoietiche;</li>
+              <li>Trapianto solido di organo di gruppo AB0 diverso (nei 3 mesi successivi).</li>
+            </ul>
+            <p class="feature-text">Il TSLB deve:</p>
+            <ul class="proc-list">
+              <li>Aprire la richiesta mediante lettura del codice con il lettore barcode;</li>
+              <li>Inserire le unità da crociare nella richiesta, mediante lettura del codice UNI della unità con il lettore barcode: TMM stampa automaticamente 2 etichette.</li>
+            </ul>
+
+            <div class="back-top-wrapper">
+              <a href="#top" class="nav-btn secondary">↑ Torna alle procedure sopra</a>
+            </div>
+          </div>
+
+        </details>
+      </div>
+      <!-- ACCORDION 2: MODALITÀ DI ASSEGNAZIONE -->
+      <div class="feature-card info-detail-box" style="padding: 0; overflow: hidden;">
+        <details class="custom-accordion" id="acc-assegnazione" style="border: none; border-radius: 0;">
+          <summary class="accordion-header" style="padding: clamp(20px, 3.5vw, 28px) clamp(24px, 4vw, 32px);">
+            <div>
+              <span class="section-badge" style="margin-bottom: 4px;">Procedura 02 • Assegnazione</span>
+              <h3 class="feature-title" style="margin: 0;">Modalità di Assegnazione Emocomponenti (T&amp;S e Crossmatch)</h3>
+            </div>
+            <span class="accordion-icon">+</span>
+          </summary>
+
+                   <div class="accordion-body">
+            <h4 class="proc-section-title">1.0 MODALITA’ ASSEGNAZIONE</h4>
+            <p class="feature-text">Il Tecnico addetto deve:</p>
+            <ul class="proc-list">
+              <li>Cercare la richiesta nella cartella apposita, situata nella Stanza Accettazione;</li>
+              <li>Verificare la corrispondenza con la copia (nome e numero);</li>
+              <li>Accettare la richiesta mediante lettura del codice a barre univoco;</li>
+              <li>Controllare il tipo di emocomponente richiesto, il tipo di richiesta (normale, urgente, urgentissima);</li>
+              <li>Controllare che siano state eseguite le indagini pretrasfusionali: crossmatch o T&amp;S;</li>
+              <li>Assegnare emocomponenti secondo la procedura prevista dal Manuale TMM (consultabile nella Documentazione on line) che verifica la corrispondenza, mediante barcode check, dei codici a barre dell’unità e del tipo di emocomponente presenti nell’etichetta di validazione, dei codici a barre del paziente e dell’unità, presenti nell’etichetta di assegnazione;</li>
+              <li>Ripetere l’operazione per tutte le sacche da assegnare;</li>
+              <li>Prelevare per ciascuna sacca assegnata un segmento del codino, apporre l’apposita etichetta e riporlo il prima possibile nell’emoteca dedicata, dove dovrà essere conservato per 7 giorni.</li>
+            </ul>
+
+            <p class="feature-text">TMM stampa automaticamente 5 etichette di assegnazione con barcode, 3 grandi e 4 piccole:</p>
+            <ul class="proc-list">
+              <li>1 etichetta grande da apporre sulla unità assegnata;</li>
+              <li>2 etichette grandi da apporre sui moduli di assegnazione in duplice copia prestampati;</li>
+              <li>2 etichette piccole da apporre sulla richiesta di emocomponenti e sulla copia del Reparto;</li>
+              <li>1 etichetta per identificare il segmento del codino dell’unità assegnata;</li>
+              <li>1 etichetta da apporre sul sacchetto di plastica utilizzato per il trasporto.</li>
+            </ul>
+
+            <div class="proc-alert">
+              <strong>Assegnazione Emocomponenti IRRADIATI:</strong> le unità irradiate devono essere trasfuse in tempi brevi e comunque entro 28 giorni dal prelievo; entro 24 ore dalla irradiazione in caso di trasfusione intrauterina o trasfusione neonatale massiva.<br>
+              <strong>Nota:</strong> Il sistema gestionale informatico è dotato della funzione di blocco della assegnazione e del rilascio delle unità non sottoposte a barcode check e garantisce inoltre la sistematica segnalazione di discrepanze di gruppo sanguigno donatore-ricevente e il blocco della assegnazione di unità AB0 incompatibili.
+            </div>
+
+            <h4 class="proc-section-title">1.1 Richiesta normale o urgente</h4>
+            <p class="feature-text">Con possibilità di eseguire T&amp;S o Prove di Compatibilità (PC).</p>
+
+            <h5 class="proc-subtitle">1.1.1 Assegnazione in T&amp;S — Procedura standard</h5>
+            <p class="feature-text">Il tecnico deve:</p>
+            <ul class="proc-list">
+              <li>prelevare dall’emoteca le unità richieste preferibilmente omogruppo o AB0 Rh compatibili;</li>
+              <li>ispezionare le unità per verificare qualsiasi anomalia (colore, perdite etc.);</li>
+              <li>selezionare Gestione archivi di TMM – Gestione richieste unità;</li>
+              <li>leggere con il lettore di codice a barre il numero della richiesta;</li>
+              <li>selezionare l’emoteca in fondo alla richiesta;</li>
+              <li>nella finestra visualizzata, se bisogna osservare l’assetto Rh lasciare la flag “Check ABO Rh”, altrimenti deselezionare il campo. Inserire la tipologia di unità, ovvero emazie;</li>
+              <li>trascinare, tenendo premuto il tasto sinistro del mouse, la prima unità, ovvero quella che scade prima, sulla richiesta unità sulla pagina prenotazione;</li>
+              <li>modificare in base al test pretrasfusionale; se T&amp;S (e non CrossMatch) selezionare l’opzione T&amp;S.</li>
+            </ul>
+
+            <h5 class="proc-subtitle">Assegnazione in T&amp;S — Procedura con selezione di specifica unità</h5>
+            <ul class="proc-list">
+              <li>prelevare dalla emoteca le unità richieste preferibilmente omogruppo o AB0 Rh compatibili;</li>
+              <li>ispezionare le unità per verificare qualsiasi anomalia (colore, perdite etc.);</li>
+              <li>selezionare Gestione archivi di TMM - Richieste unità (icona sacca con ?);</li>
+              <li>leggere con il lettore di codice a barre il numero della richiesta;</li>
+              <li>se il Type &amp; Screen è utilizzabile, verrà visualizzata in verde la scadenza (data e ora);</li>
+              <li>leggere con il lettore di barcode il codice UNI della unità da assegnare e il codice corrispondente al tipo di emocomponente (primi 2 codici in alto a sinistra);</li>
+              <li>selezionare l’opzione T&amp;S;</li>
+              <li>evidenziare l’unità da assegnare e confermare l’assegnazione.</li>
+            </ul>
+
+            <h5 class="proc-subtitle">1.1.2 Assegnazione con Prove di compatibilità</h5>
+            <p class="feature-text">
+              L’assegnazione con prove di compatibilità dovrebbe essere eseguita in caso di pazienti politrasfusi (&gt; 20 trasfusioni) e/o immunizzati e in caso di pazienti in età neonatale e pediatrica (vedere <code>IO3SPRO1.9SOP03</code> e <code>IL01SPRO1.9SOP03</code>).
+            </p>
+            <p class="feature-text">Il Tecnico deve:</p>
+            <ul class="proc-list">
+              <li>selezionare Gestione archivi di TMM - Richieste unità;</li>
+              <li>leggere con il lettore di codice a barre il numero della richiesta;</li>
+              <li>selezionare l’emoteca in fondo alla richiesta (vedi procedura illustrata sopra);</li>
+              <li>selezionare le unità da compatibilizzare trascinandole col tasto sinistro del mouse sulla richiesta;</li>
+              <li>cliccando su “Crossmatch” il TMM stampa automaticamente 3 etichette per ogni unità da compatibilizzare (ne serve solo 1);</li>
+              <li>attaccare, su ogni provetta che conterrà il sangue da compatibilizzare, una delle 3 etichette;</li>
+              <li>prelevare dall’emoteca le sacche selezionate;</li>
+              <li>ispezionare le unità per verificare qualsiasi anomalia (colore, perdite etc.);</li>
+              <li>staccare un segmento dalla sacca da compatibilizzare e, con un pungitubo, metterlo nella provetta corrispondente;</li>
+              <li>eseguire le prove di compatibilità con OrthoVision;</li>
+              <li>se le unità sono compatibili, assegnare con la stessa procedura del T&amp;S, ovvero evidenziare l’unità da assegnare e confermare.</li>
+            </ul>
+
+            <div class="back-top-wrapper">
+              <a href="#top" class="nav-btn secondary">↑ Torna alle procedure sopra</a>
+            </div>
+          </div>
+          <div class="accordion-body">
+            <h4 class="proc-section-title">1. RICHIESTE DI EMOCOMPONENTI</h4>
+            <p class="feature-text">
+              La valutazione di appropriatezza delle richieste trasfusionali di emocomponenti viene effettuata dai Dirigenti sulla base:
+            </p>
+            <ul class="proc-list">
+              <li>delle Linee Guida per l’utilizzo appropriato degli emocomponenti della SIMTI;</li>
+              <li>delle corrette indicazioni ai trattamenti di II livello degli emocomponenti che sono state condivise nel COBUS e diffuse ai Colleghi delle UU.OO. dei Presidi Ospedalieri di Jesi, Senigallia e Fabriano insieme alle istruzioni per la corretta somministrazione.</li>
+            </ul>
+            <p class="feature-text">
+              Il Dirigente di turno, che sia in Sede o che validi da remoto, fornisce, su richiesta, consulenza di Medicina Trasfusionale. Tale valutazione è obbligatoria (con eccezione per le unità richieste in modalità di urgentissima), altrimenti non è possibile procedere alla assegnazione della unità.
+            </p>
+            <p class="feature-text">Il Dirigente addetto o di turno deve:</p>
+            <ul class="proc-list">
+              <li>visionare la richiesta trasfusionale, con particolare riferimento a:
+                <ol type="a" style="margin-top: 6px; padding-left: 20px;">
+                  <li>Unità richieste;</li>
+                  <li>Grado di urgenza della richiesta;</li>
+                  <li>Esami: Hb, Hct per le richieste di CE; PLT per le richieste di PLT; PT, PTT, INR per le richieste di Plasmasafe;</li>
+                  <li>Diagnosi;</li>
+                  <li>Indicazione clinica alla trasfusione;</li>
+                  <li>Eventuali trattamenti richiesti.</li>
+                </ol>
+              </li>
+              <li>Se la richiesta è appropriata, selezionare <strong>Appropriatezza/Non conformità</strong> e inserire <strong>SI</strong> nel menu a tendina nella voce <em>Appropriata</em>. Automaticamente compare la sigla del Dirigente che ha effettuato la convalida.</li>
+              <li>In caso contrario, segnalare eventuali Non Conformità, in particolare le richieste <strong>ART3 FUORI BUS</strong> ovvero inappropriate per: indicazione, dose, tipo di emocomponente richiesto, tipo di trattamento.</li>
+              <li>Consultare telefonicamente il Medico richiedente per acquisire eventuali informazioni aggiuntive e fornire consulenza specialistica.</li>
+              <li>Documentare le avvenute consultazioni e gli accordi assunti.</li>
+              <li>In caso di disaccordo non risolvibile con il Medico richiedente, segnalare per iscritto la propria valutazione (<code>ALL07SPRO1.1SOP01</code>) ed eventualmente riferire il problema al COBUS/Direzione Sanitaria.</li>
+            </ul>
+            <p class="feature-text">
+              Il Responsabile del Settore di Immunoematologia effettua una periodica elaborazione statistica dei dati relativi agli esiti delle valutazioni di appropriatezza da presentare al COBUS.
+            </p>
+
+            <h5 class="proc-subtitle">1.1 Statistica relativa alla valutazione di appropriatezza</h5>
+            <p class="feature-text">
+              In ottemperanza del punto C2 “Procedure per garantire la sicurezza della trasfusione” della legge N.69; Pg. 71 del Decreto 02.11.2015: <em>“Il servizio trasfusionale, previa condivisione nell’ambito del Comitato ospedaliero per il buon uso del sangue predispone ed applica una specifica procedura per la valutazione dell’appropriatezza clinica delle richieste, comprendente i comportamenti da tenere in caso di richieste valutate non appropriate. Il servizio trasfusionale riferisce periodicamente, almeno ogni tre mesi, alla direzione sanitaria e al Comitato ospedaliero per il buon uso del sangue in merito agli esiti della suddetta valutazione.”</em> Il Responsabile di Settore elabora ed invia la documentazione di cui sopra ed effettua inoltre una periodica elaborazione statistica dei dati relativi agli esiti delle valutazioni di appropriatezza da presentare al Servizio Sanità della Regione Marche secondo un format definito (consultabile anche sul sito CRCC).
+            </p>
+
+            <h4 class="proc-section-title">2. RICHIESTE DI FARMACI PLASMADERIVATI</h4>
+            <p class="feature-text">
+              La valutazione di appropriatezza delle richieste di farmaci plasmaderivati viene effettuata dai DM in orario di servizio, sulla base delle Linee Guida per l’utilizzo appropriato dei plasmaderivati della SIMTI e del CNS.
+            </p>
+
+            <h5 class="proc-subtitle">2.1 Richieste di farmaci plasmaderivati mediante TMM Farmaci</h5>
+            <p class="feature-text">
+              Il DM si collega al portale <code>http://10.250.158</code> e accede mediante una password personale per visionare e validare le richieste di farmaci plasmaderivati effettuate mediante <em>TMM Reparti - Richiesta Farmaci</em>.
+            </p>
+            <ul class="proc-list">
+              <li><strong>Richieste di IVIG:</strong> suddivise in 4 gruppi in base alla indicazione clinica: 1) consentite dalla scheda tecnica e 2) consentite dalle Linee Guida: con approvazione automatica e fornitura prioritaria da parte della Farmacia Ospedaliera; 3) indicazioni <em>off label</em>, per le quali occorre la autorizzazione da parte dei Medici Trasfusionisti e la valutazione caso per caso della priorità, in caso di carenza di prodotto ed esistenza di altri trattamenti appropriati; 4) non consentite, in quanto inefficaci e/o inappropriate, per le quali il sistema prevede il blocco automatico della richiesta.</li>
+              <li><strong>Richieste di Albumina:</strong> prevedono indicazioni cliniche appropriate quali: Paracentesi &gt; di 5L; Peritonite Batterica Spontanea in cirrosi con albumina &le; 2 g/dL; Sindrome epatorenale con albumina &le; 2 g/dL; Plasmaferesi terapeutica; Trapianto epatico; Shock ipovolemico con albumina &le; 2 g/dL; Interventi di chirurgia maggiore e cardiochirurgia con albumina &le; 2 g/dL; Ustioni &gt; 30% della superficie corporea con albumina &le; 2 g/dL; Cirrosi epatica con ascite refrattaria non responsività ai diuretici con albumina &le; 2 g/dL; Sindrome Nefrosica con albumina &le; 2 g/dL; Controindicazioni all’uso dei colloidi non proteici con albumina &le; 2 g/dL. Per tutte le altre indicazioni <em>off label</em> il sistema prevede il blocco automatico della richiesta.</li>
+              <li><strong>Richiesta di Antitrombina III:</strong> è appropriata solo in caso di <strong>Attività Antitrombina III &lt; 70%</strong>. Per tutte le altre indicazioni <em>off label</em> il sistema prevede il blocco automatico della richiesta.</li>
+            </ul>
+            <div class="proc-info">
+              Qualora il Medico richiedente ritenga indispensabile il trattamento <em>off label</em>, malgrado il parere sfavorevole espresso sulla base delle LG regionali, deve presentare alla Direzione Sanitaria/COBUS una relazione clinica dettagliata contenente le motivazioni a sostegno della sua scelta. Il Responsabile di Settore effettua una periodica elaborazione statistica dei dati relativi agli esiti delle valutazioni di appropriatezza da presentare al COBUS.
+            </div>
+
+            <div class="back-top-wrapper">
+              <a href="#top" class="nav-btn secondary">↑ Torna alle procedure sopra</a>
+            </div>
+          </div>
+
+        </details>
+      </div>
+      <!-- ACCORDION 3: VALUTAZIONE DI APPROPRIATEZZA -->
+      <div class="feature-card info-detail-box" style="padding: 0; overflow: hidden;">
+        <details class="custom-accordion" id="acc-appropriatezza" style="border: none; border-radius: 0;">
+          <summary class="accordion-header" style="padding: clamp(20px, 3.5vw, 28px) clamp(24px, 4vw, 32px);">
+            <div>
+              <span class="section-badge" style="margin-bottom: 4px;">Procedura 03 • Appropriatezza</span>
+              <h3 class="feature-title" style="margin: 0;">Valutazione Appropriatezza Emocomponenti e Farmaci Plasmaderivati</h3>
+            </div>
+            <span class="accordion-icon">+</span>
+          </summary>
+
+                 <div class="accordion-body">
+            <h4 class="proc-section-title">1. VALUTAZIONE DELL’INDICAZIONE CLINICA ALLA TRASFUSIONE</h4>
+            <p class="feature-text">
+              Il paziente deve essere inviato dal Medico Curante con impegnativa per emotrasfusione e per Gruppo sanguigno/Prova di compatibilità. Il Medico Trasfusionista deve valutare l’appropriatezza clinica della richiesta di trasfusione e del numero di unità richieste, in relazione ai parametri ematici da correggere e nel rispetto delle linee-guida del Ministero della Sanità “Il Buon Uso del Sangue”. Per fare questo, si basa principalmente sull’esame emocromocitometrico, sugli esami ematochimici, sulla diagnosi clinica, sulla presenza di altre condizioni patologiche associate (cardiopatia, insufficienza respiratoria ecc.) che possono influenzare il fabbisogno trasfusionale e sulle condizioni generali del paziente.
+            </p>
+            <p class="feature-text">Deve inoltre valutare con particolare attenzione:</p>
+            <ul class="proc-list">
+              <li>se il paziente ha avuto in passato reazioni trasfusionali e, se donna, figli affetti da Malattia Emolitica Neonatale (MEN);</li>
+              <li>se ha mai presentato reazioni allergiche o da ipersensibilità a farmaci o proteine plasmatiche.</li>
+            </ul>
+            <p class="feature-text">Se necessario, contatta telefonicamente il Medico curante del paziente per ulteriori informazioni.</p>
+
+            <h4 class="proc-section-title">2. PROGRAMMA TERAPEUTICO E APPUNTAMENTI</h4>
+            <p class="feature-text">
+              In base alla necessità trasfusionale del paziente, il Medico Trasfusionista stabilisce un programma terapeutico. Gli appuntamenti vengono scritti nell’Agenda CUP e ne viene stampata una copia per il paziente.
+            </p>
+
+            <h4 class="proc-section-title">3. CONSENSO INFORMATO</h4>
+            <p class="feature-text">
+              Il consenso informato alla trasfusione di sangue ed emocomponenti deve essere acquisito dal Medico Trasfusionista in conformità alla Normativa cogente. Il consenso si ritiene valido per tutta la durata del trattamento, salvo esplicita revoca da parte del paziente. Se necessaria l’effettuazione, deve essere chiesto anche il consenso per l’esecuzione di esami virologici pre-trasfusionali (HCV, HBV, HIV).
+            </p>
+
+            <h4 class="proc-section-title">4. COMPILAZIONE/AGGIORNAMENTO DELLA CARTELLA CLINICA / SGI TMM</h4>
+            <h5 class="proc-subtitle">4.1 Nuovo paziente</h5>
+            <p class="feature-text">
+              In caso di paziente non presente nell’Archivio Pazienti di TMM, il Medico effettua la registrazione come “nuovo paziente”, inserendo cognome, nome, data di nascita e sesso (vedi Manuale TMM). Completa poi l’inserimento dei dati nella Anagrafica dell’Archivio Pazienti di TMM con luogo di nascita, codice fiscale, recapito telefonico, specificando la data e la provenienza ambulatoriale: selezionare <em>Provenienza - Ambulatorio Trasfusionale</em>. Nella cartella informatica vengono riportati inoltre diagnosi clinica, esami ematochimici e indagini strumentali considerati rilevanti, anamnesi familiare, fisiologica, patologica (remota e prossima), allergologica e terapia in atto (vedi <code>IO03SPRO1.9SOP01</code>).
+            </p>
+            <p class="feature-text">Deve inoltre valutare con particolare attenzione:</p>
+            <ul class="proc-list">
+              <li>pregresse reazioni trasfusionali;</li>
+              <li>figli affetti da Malattia Emolitica Neonatale (MEFN), in caso di pazienti di sesso femminile;</li>
+              <li>pregresse reazioni allergiche o da ipersensibilità a farmaci o Medicinali Plasmaderivati;</li>
+              <li>presenza di ipo-agammaglobulinemia o deficit di IgA.</li>
+            </ul>
+            <p class="feature-text">La documentazione clinica ritenuta significativa viene fotocopiata ed allegata.</p>
+
+            <h5 class="proc-subtitle">4.2 Paziente già conosciuto</h5>
+            <p class="feature-text">
+              In caso di paziente già presente in Archivio, il Medico controlla accuratamente l’esatta corrispondenza dei dati anagrafici e, se necessario, modifica il reparto. La cartella clinica informatica viene aggiornata dal Medico inserendo i dati ematochimici, i parametri vitali e la prescrizione terapeutica nel campo “Procedure”.
+            </p>
+
+            <h4 class="proc-section-title">5. STAMPA DELLE ETICHETTE CON BARCODE IDENTIFICATIVO</h4>
+            <p class="feature-text">
+              Dalla Anagrafica dell’Archivio Pazienti del SGI TMM (vedi Manuale TMM) con il bottone <strong>Barcode Paziente</strong> il Medico stampa le etichette contenenti: cognome e nome, data di nascita, gruppo sanguigno e Codice del Paziente, sia in chiaro che in codice a barre, da apporre negli appositi spazi sulla scheda terapia (<code>ALL05SPRO1.9SOP03</code>).
+            </p>
+
+            <h4 class="proc-section-title">6. RICHIESTA TRASFUSIONALE E STAMPA DEL BRACCIALETTO IDENTIFICATIVO</h4>
+            <p class="feature-text">
+              Tutte le richieste devono essere compilate per via informatica utilizzando il programma TMM Reparti. Il Medico effettua la stampa del braccialetto identificativo (prima della richiesta di emazie!), della richiesta trasfusionale e della relativa etichetta da apporre sulla provetta per i test pre-trasfusionali. Infine firma la richiesta e la consegna all’Infermiere che effettuerà il prelievo. In caso di non funzionamento di TMM Reparti, il Medico compila la richiesta cartacea (<code>ALL01-ALL04SPRO1.1SOP01</code>), con le stesse modalità, e stampa da TMM una etichetta per la provetta e una etichetta con cognome, nome, data di nascita e sesso da apporre sul braccialetto identificativo del paziente.
+            </p>
+            <ul class="proc-list">
+              <li><strong>Richiesta di Concentrati Eritrocitari (CE):</strong> inserire cognome, nome e data di nascita del paziente; valori di emoglobina ed ematocrito e data di esecuzione dell’esame; diagnosi clinica e indicazione alla trasfusione. Se il valore dell’emoglobina è superiore a <strong>8 g/dl</strong> (soglia trasfusionale stabilita dal “Buon uso del sangue”), vanno specificate le condizioni cliniche che giustificano la richiesta: insufficienza cardiaca o respiratoria, emorragia in atto o altre condizioni che possono influenzare il fabbisogno trasfusionale (chemio e radioterapia, rapido calo del valore di Hb ecc.). Inserire infine: tipo (standard o pediatrico), numero di unità richieste, urgenza/non urgenza, data e ora del ritiro.</li>
+              <li><strong>Richiesta di Plasma:</strong> inserire cognome, nome e data di nascita; valori di PT, aPTT, INR e data di esecuzione dell’esame; diagnosi clinica e motivo della richiesta; tipo di unità (standard da 200 ml o pediatrica); peso del paziente; grado di urgenza, data e ora del ritiro.</li>
+              <li><strong>Richiesta di Concentrati Piastrinici (CP):</strong> inserire cognome, nome e data di nascita; valore del conteggio piastrinico e data di esecuzione dello stesso. Se il conteggio delle piastrine è superiore a <strong>10.000/mmc</strong> (soglia trasfusionale), indicare la presenza di una delle seguenti condizioni: emorragia in atto, febbre, infezione, piastrinopatia, rapido calo del conteggio delle piastrine, manovre invasive (rachicentesi, biopsie, posizionamento di catetere venoso centrale), interventi chirurgici maggiori, interventi all’occhio o al SNC. Nella richiesta di CE o CP indicare eventuali trattamenti richiesti (lavaggio o irradiazione).</li>
+            </ul>
+
+            <h4 class="proc-section-title">7. CAMPIONI DI SANGUE PER I TEST PRE-TRASFUSIONALI</h4>
+            <p class="feature-text">
+              La richiesta di emocomponenti contenenti emazie deve essere accompagnata da un campione di sangue del ricevente per l’effettuazione delle prove pre-trasfusionali: determinazione del gruppo AB0 Rh, ricerca di anticorpi irregolari anti-emazie (RAI) e/o prove di compatibilità tra gli eritrociti del donatore ed il siero o plasma del ricevente (DM 2 novembre 2015 Allegato VII). La determinazione del gruppo AB0 Rh deve essere eseguita su due campioni prelevati in due momenti diversi. Il campione viene prelevato utilizzando una provetta sotto vuoto con litio eparina (tappo verde, o eventualmente EDTA/citrato) con etichetta generata da TMM Reparti e firma del responsabile del prelievo. Le prove pre-trasfusionali (crossmatch) vengono eseguite solo per i CE, non per Plasma e Piastrine (che necessitano comunque della doppia determinazione del gruppo AB0 Rh su due campioni distinti).
+            </p>
+            <h4 class="proc-section-title">8. APPLICAZIONE DEL BRACCIALETTO IDENTIFICATIVO E PRELIEVO VENOSO</h4>
+            <p class="feature-text"><strong>8.1 Applicazione del braccialetto identificativo:</strong> vedi <code>IO06SPRO1.9SOP03</code>.</p>
+            <p class="feature-text"><strong>8.2.2 Modalità di esecuzione:</strong></p>
+            <ul class="proc-list">
+              <li>Chiedere al paziente o, in caso di paziente non collaborante, ad un familiare, accompagnatore o tutore, cognome, nome e data di nascita.</li>
+              <li>Controllare la corrispondenza dei dati anagrafici del paziente con quelli scritti sull'etichetta, sulla richiesta di emocomponenti e sul braccialetto identificativo.</li>
+              <li>Se i dati corrispondono, l’Infermiere applica il braccialetto identificativo, attacca l’etichetta sulla provetta tappo verde, effettua il prelievo e firma l'etichetta.</li>
+              <li>Al termine del prelievo, togliere il laccio emostatico e connettere una Soluzione Fisiologica per mantenere la pervietà della vena, in attesa che la unità da trasfondere venga consegnata.</li>
+              <li>In caso di pazienti portatori di Catetere Venoso Centrale o PICC vedere <code>IO04SPRO1.9SOP03</code>.</li>
+            </ul>
+
+            <h4 class="proc-section-title">9. CONSEGNA DELLA RICHIESTA E DEL CAMPIONE VENOSO</h4>
+            <p class="feature-text">
+              La richiesta di emocomponenti e relativo campione di sangue vengono consegnati al Personale Tecnico del Laboratorio di Immunoematologia che effettua l’accettazione.
+            </p>
+
+            <h4 class="proc-section-title">10. PRELIEVO VENOSO PER VERIFICA DEL GRUPPO AB0 RH</h4>
+            <p class="feature-text">
+              Il Medico compila la richiesta esami “gruppo verifica” mediante TMM Reparti e stampa richiesta e relativa etichetta con: cognome, nome, data di nascita, codice paziente, codice richiesta e relativo barcode e data di prelievo. L’Infermiere che effettua il secondo prelievo per la verifica del gruppo sanguigno:
+            </p>
+            <ul class="proc-list">
+              <li>applica l'etichetta sulla provetta;</li>
+              <li>identifica il paziente e controlla la corrispondenza dei dati anagrafici con la richiesta, l'etichetta della provetta e il braccialetto identificativo;</li>
+              <li>effettua il prelievo;</li>
+              <li>firma l'etichetta e la relativa richiesta;</li>
+              <li>invia provetta e richiesta al Laboratorio di Immunoematologia.</li>
+            </ul>
+
+            <h4 class="proc-section-title">11. RITIRO E CONTROLLO DELLA UNITA’ DA TRASFONDERE</h4>
+            <p class="feature-text">
+              L’Infermiere/OSS ritira l'unità da trasfondere presso il Laboratorio di Immunoematologia e la consegna al Medico Trasfusionista il quale:
+            </p>
+            <ul class="proc-list">
+              <li>ispeziona l’unità per verificare l’assenza di deterioramento visibile, con particolare attenzione a presenza di emolisi o di coaguli e a cambiamenti di colorazione;</li>
+              <li>controlla la data di scadenza della unità;</li>
+              <li>verifica la compatibilità teorica di gruppo ABO e Rh tra l’unità da trasfondere e il ricevente.</li>
+            </ul>
+
+            <h4 class="proc-section-title">12. CONTROLLI PRE-TRASFUSIONALI AL LETTO DEL PAZIENTE</h4>
+            <div class="proc-alert">
+              Prima di iniziare la trasfusione, Medico e Infermiere devono effettuare la procedura per la prevenzione delle reazioni da incompatibilità ABO al letto del paziente, seguendo le domande e mettendo le flag sul modulo di assegnazione:
+              <ul class="proc-list" style="margin-bottom: 0;">
+                <li>identificare il paziente chiedendogli cognome, nome e data di nascita (in caso di paziente non collaborante, richiedere i dati a un familiare/tutore o accompagnatore);</li>
+                <li>controllare la corrispondenza dei dati anagrafici del paziente con i dati riportati sul braccialetto identificativo, sulla etichetta di assegnazione della unità e sul modulo di assegnazione;</li>
+                <li>controllare che il numero di carico della unità corrisponda a quello riportato sulla etichetta di assegnazione e sul modulo di assegnazione.</li>
+              </ul>
+            </div>
+            <p class="feature-text">
+              Il Medico inoltre valuta le condizioni cliniche del paziente: respiro, frequenza cardiaca, SpO2 (con l’apposito pulsossimetro da dito), pressione arteriosa e temperatura corporea, e annota i dati sulla Cartella clinica del paziente. La presenza di febbre non rappresenta una controindicazione assoluta alla somministrazione di emocomponenti; tuttavia nei pazienti febbrili è necessario prestare molta attenzione alla insorgenza di altri sintomi. Un aumento della temperatura superiore a <strong>1°C</strong> durante la trasfusione, in assenza di altre cause evidenti, deve essere considerato indicativo di reazione trasfusionale.
+            </p>
+
+            <h4 class="proc-section-title">13. COLLEGAMENTO DEL SET DI INFUSIONE ALLA UNITA’ DA TRASFONDERE</h4>
+            <p class="feature-text">
+              Dal 29/12/2016, in ottemperanza del Decreto 2 novembre 2015 (GU del 28/12/2015), tutti gli emocomponenti eritrocitari e piastrinici sono prodotti con leucodeplezione mediante filtrazione pre-storage (residuo leucocitario &lt; 1x10<sup>6</sup>). Tutti gli emocomponenti (Concentrati Eritrocitari, Concentrati Piastrinici da pool di Buffy Coat e Plasmasafe) devono essere trasfusi con <strong>deflussore per trasfusione di sangue ed emocomponenti</strong>: dispositivo sterile monouso, ftalati e latex free, dotato di filtro per microaggregati con pori di <strong>200 µm</strong>.
+            </p>
+
+            <h4 class="proc-section-title">14. CONNESSIONE AL RICEVENTE DELLA UNITA’ DA TRASFONDERE</h4>
+            <ul class="proc-list">
+              <li><strong>Concentrati Eritrocitari:</strong> la trasfusione dovrebbe iniziare entro <strong>30 minuti</strong> e comunque non devono passare oltre <strong>2 ore</strong> dall’uscita della sacca dalla frigoemoteca. Generalmente viene infuso in circa <strong>60 minuti</strong>: di norma la velocità di infusione è di <strong>10–15 gocce al minuto</strong> nei primi 15–20 minuti della trasfusione, poi viene aumentata a <strong>40–60 gocce al minuto</strong> per il restante tempo.</li>
+              <li><strong>Concentrati Piastrinici:</strong> vanno infusi <strong>subito dopo il ritiro</strong> dal Laboratorio generalmente in <strong>30–40 minuti</strong>.</li>
+              <li><strong>Plasmasafe:</strong> deve essere infuso entro <strong>4 ore</strong> dallo scongelamento se mantenuto a temperatura ambiente o entro <strong>8 ore</strong> se mantenuto a 4°C, alla velocità di <strong>10–20 ml/kg/ora</strong>.</li>
+            </ul>
+
+            <h4 class="proc-section-title">15. SORVEGLIANZA DEL PAZIENTE</h4>
+            <p class="feature-text">
+              La sorveglianza del paziente durante la trasfusione è categorica e deve essere particolarmente attenta nei <strong>primi 15–20 minuti</strong>, quando è più facile che intervengano reazioni trasfusionali importanti.
+            </p>
+
+            <div class="back-top-wrapper">
+              <a href="#top" class="nav-btn secondary">↑ Torna alle procedure sopra</a>
+            </div>
+          </div>
+
+
+        </details>
+      </div>
+      <!-- ACCORDION 4: TRASFUSIONE ADULTO -->
+      <div class="feature-card info-detail-box" style="padding: 0; overflow: hidden;">
+        <details class="custom-accordion" id="acc-trasfusione-adulto" style="border: none; border-radius: 0;">
+          <summary class="accordion-header" style="padding: clamp(20px, 3.5vw, 28px) clamp(24px, 4vw, 32px);">
+            <div>
+              <span class="section-badge" style="margin-bottom: 4px;">Procedura 04 • Clinica Adulto</span>
+              <h3 class="feature-title" style="margin: 0;">Procedura di Trasfusione nel Paziente Adulto</h3>
+            </div>
+            <span class="accordion-icon">+</span>
+          </summary>
+
+                  <div class="accordion-body">
+            <h4 class="proc-section-title">1. VALUTAZIONE DELL’INDICAZIONE CLINICA ALLA TRASFUSIONE</h4>
+            <p class="feature-text">
+              Il paziente deve essere inviato dal Medico Curante con impegnativa per emotrasfusione e per Gruppo sanguigno/Prova di compatibilità. Il Medico Trasfusionista deve valutare l’appropriatezza clinica della richiesta di trasfusione e del numero di unità richieste, in relazione ai parametri ematici da correggere e nel rispetto delle linee-guida del Ministero della Sanità “Il Buon Uso del Sangue”. Per fare questo, si basa principalmente sull’esame emocromocitometrico, sugli esami ematochimici, sulla diagnosi clinica, sulla presenza di altre condizioni patologiche associate (cardiopatia, insufficienza respiratoria ecc.) che possono influenzare il fabbisogno trasfusionale e sulle condizioni generali del paziente.
+            </p>
+            <p class="feature-text">Deve inoltre valutare con particolare attenzione:</p>
+            <ul class="proc-list">
+              <li>se il paziente ha avuto in passato reazioni trasfusionali e, se donna, figli affetti da Malattia Emolitica Neonatale (MEN);</li>
+              <li>se ha mai presentato reazioni allergiche o da ipersensibilità a farmaci o proteine plasmatiche.</li>
+            </ul>
+            <p class="feature-text">Se necessario, contatta telefonicamente il Medico curante del paziente per ulteriori informazioni.</p>
+
+            <h4 class="proc-section-title">2. PROGRAMMA TERAPEUTICO E APPUNTAMENTI</h4>
+            <p class="feature-text">
+              In base alla necessità trasfusionale del paziente, il Medico Trasfusionista stabilisce un programma terapeutico. Gli appuntamenti vengono scritti nell’Agenda CUP e ne viene stampata una copia per il paziente.
+            </p>
+
+            <h4 class="proc-section-title">3. CONSENSO INFORMATO</h4>
+            <p class="feature-text">
+              Il consenso informato alla trasfusione di sangue ed emocomponenti deve essere acquisito dal Medico Trasfusionista in conformità alla Normativa cogente. Il consenso si ritiene valido per tutta la durata del trattamento, salvo esplicita revoca da parte del paziente. Se necessaria l’effettuazione, deve essere chiesto anche il consenso per l’esecuzione di esami virologici pre-trasfusionali (HCV, HBV, HIV).
+            </p>
+
+            <h4 class="proc-section-title">4. COMPILAZIONE/AGGIORNAMENTO DELLA CARTELLA CLINICA / SGI TMM</h4>
+            <h5 class="proc-subtitle">4.1 Nuovo paziente</h5>
+            <p class="feature-text">
+              In caso di paziente non presente nell’Archivio Pazienti di TMM, il Medico effettua la registrazione come “nuovo paziente”, inserendo cognome, nome, data di nascita e sesso (vedi Manuale TMM). Completa poi l’inserimento dei dati nella Anagrafica dell’Archivio Pazienti di TMM con luogo di nascita, codice fiscale, recapito telefonico, specificando la data e la provenienza ambulatoriale: selezionare <em>Provenienza - Ambulatorio Trasfusionale</em>. Nella cartella informatica vengono riportati inoltre diagnosi clinica, esami ematochimici e indagini strumentali considerati rilevanti, anamnesi familiare, fisiologica, patologica (remota e prossima), allergologica e terapia in atto (vedi <code>IO03SPRO1.9SOP01</code>).
+            </p>
+            <p class="feature-text">Deve inoltre valutare con particolare attenzione:</p>
+            <ul class="proc-list">
+              <li>pregresse reazioni trasfusionali;</li>
+              <li>figli affetti da Malattia Emolitica Neonatale (MEFN), in caso di pazienti di sesso femminile;</li>
+              <li>pregresse reazioni allergiche o da ipersensibilità a farmaci o Medicinali Plasmaderivati;</li>
+              <li>presenza di ipo-agammaglobulinemia o deficit di IgA.</li>
+            </ul>
+            <p class="feature-text">La documentazione clinica ritenuta significativa viene fotocopiata ed allegata.</p>
+
+            <h5 class="proc-subtitle">4.2 Paziente già conosciuto</h5>
+            <p class="feature-text">
+              In caso di paziente già presente in Archivio, il Medico controlla accuratamente l’esatta corrispondenza dei dati anagrafici e, se necessario, modifica il reparto. La cartella clinica informatica viene aggiornata dal Medico inserendo i dati ematochimici, i parametri vitali e la prescrizione terapeutica nel campo “Procedure”.
+            </p>
+
+            <h4 class="proc-section-title">5. STAMPA DELLE ETICHETTE CON BARCODE IDENTIFICATIVO</h4>
+            <p class="feature-text">
+              Dalla Anagrafica dell’Archivio Pazienti del SGI TMM (vedi Manuale TMM) con il bottone <strong>Barcode Paziente</strong> il Medico stampa le etichette contenenti: cognome e nome, data di nascita, gruppo sanguigno e Codice del Paziente, sia in chiaro che in codice a barre, da apporre negli appositi spazi sulla scheda terapia (<code>ALL05SPRO1.9SOP03</code>).
+            </p>
+
+            <h4 class="proc-section-title">6. RICHIESTA TRASFUSIONALE E STAMPA DEL BRACCIALETTO IDENTIFICATIVO</h4>
+            <p class="feature-text">
+              Tutte le richieste devono essere compilate per via informatica utilizzando il programma TMM Reparti. Il Medico effettua la stampa del braccialetto identificativo (prima della richiesta di emazie!), della richiesta trasfusionale e della relativa etichetta da apporre sulla provetta per i test pre-trasfusionali. Infine firma la richiesta e la consegna all’Infermiere che effettuerà il prelievo. In caso di non funzionamento di TMM Reparti, il Medico compila la richiesta cartacea (<code>ALL01-ALL04SPRO1.1SOP01</code>), con le stesse modalità, e stampa da TMM una etichetta per la provetta e una etichetta con cognome, nome, data di nascita e sesso da apporre sul braccialetto identificativo del paziente.
+            </p>
+            <ul class="proc-list">
+              <li><strong>Richiesta di Concentrati Eritrocitari (CE):</strong> inserire cognome, nome e data di nascita del paziente; valori di emoglobina ed ematocrito e data di esecuzione dell’esame; diagnosi clinica e indicazione alla trasfusione. Se il valore dell’emoglobina è superiore a <strong>8 g/dl</strong> (soglia trasfusionale stabilita dal “Buon uso del sangue”), vanno specificate le condizioni cliniche che giustificano la richiesta: insufficienza cardiaca o respiratoria, emorragia in atto o altre condizioni che possono influenzare il fabbisogno trasfusionale (chemio e radioterapia, rapido calo del valore di Hb ecc.). Inserire infine: tipo (standard o pediatrico), numero di unità richieste, urgenza/non urgenza, data e ora del ritiro.</li>
+              <li><strong>Richiesta di Plasma:</strong> inserire cognome, nome e data di nascita; valori di PT, aPTT, INR e data di esecuzione dell’esame; diagnosi clinica e motivo della richiesta; tipo di unità (standard da 200 ml o pediatrica); peso del paziente; grado di urgenza, data e ora del ritiro.</li>
+              <li><strong>Richiesta di Concentrati Piastrinici (CP):</strong> inserire cognome, nome e data di nascita; valore del conteggio piastrinico e data di esecuzione dello stesso. Se il conteggio delle piastrine è superiore a <strong>10.000/mmc</strong> (soglia trasfusionale), indicare la presenza di una delle seguenti condizioni: emorragia in atto, febbre, infezione, piastrinopatia, rapido calo del conteggio delle piastrine, manovre invasive (rachicentesi, biopsie, posizionamento di catetere venoso centrale), interventi chirurgici maggiori, interventi all’occhio o al SNC. Nella richiesta di CE o CP indicare eventuali trattamenti richiesti (lavaggio o irradiazione).</li>
+            </ul>
+
+            <h4 class="proc-section-title">7. CAMPIONI DI SANGUE PER I TEST PRE-TRASFUSIONALI</h4>
+            <p class="feature-text">
+              La richiesta di emocomponenti contenenti emazie deve essere accompagnata da un campione di sangue del ricevente per l’effettuazione delle prove pre-trasfusionali: determinazione del gruppo AB0 Rh, ricerca di anticorpi irregolari anti-emazie (RAI) e/o prove di compatibilità tra gli eritrociti del donatore ed il siero o plasma del ricevente (DM 2 novembre 2015 Allegato VII). La determinazione del gruppo AB0 Rh deve essere eseguita su due campioni prelevati in due momenti diversi. Il campione viene prelevato utilizzando una provetta sotto vuoto con litio eparina (tappo verde, o eventualmente EDTA/citrato) con etichetta generata da TMM Reparti e firma del responsabile del prelievo. Le prove pre-trasfusionali (crossmatch) vengono eseguite solo per i CE, non per Plasma e Piastrine (che necessitano comunque della doppia determinazione del gruppo AB0 Rh su due campioni distinti).
+            </p>
+            <h4 class="proc-section-title">8. APPLICAZIONE DEL BRACCIALETTO IDENTIFICATIVO E PRELIEVO VENOSO</h4>
+            <p class="feature-text"><strong>8.1 Applicazione del braccialetto identificativo:</strong> vedi <code>IO06SPRO1.9SOP03</code>.</p>
+            <p class="feature-text"><strong>8.2.2 Modalità di esecuzione:</strong></p>
+            <ul class="proc-list">
+              <li>Chiedere al paziente o, in caso di paziente non collaborante, ad un familiare, accompagnatore o tutore, cognome, nome e data di nascita.</li>
+              <li>Controllare la corrispondenza dei dati anagrafici del paziente con quelli scritti sull'etichetta, sulla richiesta di emocomponenti e sul braccialetto identificativo.</li>
+              <li>Se i dati corrispondono, l’Infermiere applica il braccialetto identificativo, attacca l’etichetta sulla provetta tappo verde, effettua il prelievo e firma l'etichetta.</li>
+              <li>Al termine del prelievo, togliere il laccio emostatico e connettere una Soluzione Fisiologica per mantenere la pervietà della vena, in attesa che la unità da trasfondere venga consegnata.</li>
+              <li>In caso di pazienti portatori di Catetere Venoso Centrale o PICC vedere <code>IO04SPRO1.9SOP03</code>.</li>
+            </ul>
+
+            <h4 class="proc-section-title">9. CONSEGNA DELLA RICHIESTA E DEL CAMPIONE VENOSO</h4>
+            <p class="feature-text">
+              La richiesta di emocomponenti e relativo campione di sangue vengono consegnati al Personale Tecnico del Laboratorio di Immunoematologia che effettua l’accettazione.
+            </p>
+
+            <h4 class="proc-section-title">10. PRELIEVO VENOSO PER VERIFICA DEL GRUPPO AB0 RH</h4>
+            <p class="feature-text">
+              Il Medico compila la richiesta esami “gruppo verifica” mediante TMM Reparti e stampa richiesta e relativa etichetta con: cognome, nome, data di nascita, codice paziente, codice richiesta e relativo barcode e data di prelievo. L’Infermiere che effettua il secondo prelievo per la verifica del gruppo sanguigno:
+            </p>
+            <ul class="proc-list">
+              <li>applica l'etichetta sulla provetta;</li>
+              <li>identifica il paziente e controlla la corrispondenza dei dati anagrafici con la richiesta, l'etichetta della provetta e il braccialetto identificativo;</li>
+              <li>effettua il prelievo;</li>
+              <li>firma l'etichetta e la relativa richiesta;</li>
+              <li>invia provetta e richiesta al Laboratorio di Immunoematologia.</li>
+            </ul>
+
+            <h4 class="proc-section-title">11. RITIRO E CONTROLLO DELLA UNITA’ DA TRASFONDERE</h4>
+            <p class="feature-text">
+              L’Infermiere/OSS ritira l'unità da trasfondere presso il Laboratorio di Immunoematologia e la consegna al Medico Trasfusionista il quale:
+            </p>
+            <ul class="proc-list">
+              <li>ispeziona l’unità per verificare l’assenza di deterioramento visibile, con particolare attenzione a presenza di emolisi o di coaguli e a cambiamenti di colorazione;</li>
+              <li>controlla la data di scadenza della unità;</li>
+              <li>verifica la compatibilità teorica di gruppo ABO e Rh tra l’unità da trasfondere e il ricevente.</li>
+            </ul>
+
+            <h4 class="proc-section-title">12. CONTROLLI PRE-TRASFUSIONALI AL LETTO DEL PAZIENTE</h4>
+            <div class="proc-alert">
+              Prima di iniziare la trasfusione, Medico e Infermiere devono effettuare la procedura per la prevenzione delle reazioni da incompatibilità ABO al letto del paziente, seguendo le domande e mettendo le flag sul modulo di assegnazione:
+              <ul class="proc-list" style="margin-bottom: 0;">
+                <li>identificare il paziente chiedendogli cognome, nome e data di nascita (in caso di paziente non collaborante, richiedere i dati a un familiare/tutore o accompagnatore);</li>
+                <li>controllare la corrispondenza dei dati anagrafici del paziente con i dati riportati sul braccialetto identificativo, sulla etichetta di assegnazione della unità e sul modulo di assegnazione;</li>
+                <li>controllare che il numero di carico della unità corrisponda a quello riportato sulla etichetta di assegnazione e sul modulo di assegnazione.</li>
+              </ul>
+            </div>
+            <p class="feature-text">
+              Il Medico inoltre valuta le condizioni cliniche del paziente: respiro, frequenza cardiaca, SpO2 (con l’apposito pulsossimetro da dito), pressione arteriosa e temperatura corporea, e annota i dati sulla Cartella clinica del paziente. La presenza di febbre non rappresenta una controindicazione assoluta alla somministrazione di emocomponenti; tuttavia nei pazienti febbrili è necessario prestare molta attenzione alla insorgenza di altri sintomi. Un aumento della temperatura superiore a <strong>1°C</strong> durante la trasfusione, in assenza di altre cause evidenti, deve essere considerato indicativo di reazione trasfusionale.
+            </p>
+
+            <h4 class="proc-section-title">13. COLLEGAMENTO DEL SET DI INFUSIONE ALLA UNITA’ DA TRASFONDERE</h4>
+            <p class="feature-text">
+              Dal 29/12/2016, in ottemperanza del Decreto 2 novembre 2015 (GU del 28/12/2015), tutti gli emocomponenti eritrocitari e piastrinici sono prodotti con leucodeplezione mediante filtrazione pre-storage (residuo leucocitario &lt; 1x10<sup>6</sup>). Tutti gli emocomponenti (Concentrati Eritrocitari, Concentrati Piastrinici da pool di Buffy Coat e Plasmasafe) devono essere trasfusi con <strong>deflussore per trasfusione di sangue ed emocomponenti</strong>: dispositivo sterile monouso, ftalati e latex free, dotato di filtro per microaggregati con pori di <strong>200 µm</strong>.
+            </p>
+
+            <h4 class="proc-section-title">14. CONNESSIONE AL RICEVENTE DELLA UNITA’ DA TRASFONDERE</h4>
+            <ul class="proc-list">
+              <li><strong>Concentrati Eritrocitari:</strong> la trasfusione dovrebbe iniziare entro <strong>30 minuti</strong> e comunque non devono passare oltre <strong>2 ore</strong> dall’uscita della sacca dalla frigoemoteca. Generalmente viene infuso in circa <strong>60 minuti</strong>: di norma la velocità di infusione è di <strong>10–15 gocce al minuto</strong> nei primi 15–20 minuti della trasfusione, poi viene aumentata a <strong>40–60 gocce al minuto</strong> per il restante tempo.</li>
+              <li><strong>Concentrati Piastrinici:</strong> vanno infusi <strong>subito dopo il ritiro</strong> dal Laboratorio generalmente in <strong>30–40 minuti</strong>.</li>
+              <li><strong>Plasmasafe:</strong> deve essere infuso entro <strong>4 ore</strong> dallo scongelamento se mantenuto a temperatura ambiente o entro <strong>8 ore</strong> se mantenuto a 4°C, alla velocità di <strong>10–20 ml/kg/ora</strong>.</li>
+            </ul>
+
+            <h4 class="proc-section-title">15. SORVEGLIANZA DEL PAZIENTE</h4>
+            <p class="feature-text">
+              La sorveglianza del paziente durante la trasfusione è categorica e deve essere particolarmente attenta nei <strong>primi 15–20 minuti</strong>, quando è più facile che intervengano reazioni trasfusionali importanti.
+            </p>
+
+            <div class="back-top-wrapper">
+              <a href="#top" class="nav-btn secondary">↑ Torna alle procedure sopra</a>
+            </div>
+          </div>
+        </details>
+      </div>
+      <!-- ACCORDION 5: TRASFUSIONE PEDIATRICA -->
+	  <!-- ACCORDION 5: TRASFUSIONE PEDIATRICA -->
+      <div class="feature-card info-detail-box" style="padding: 0; overflow: hidden;">
+        <details class="custom-accordion" id="acc-trasfusione-pediatrica" style="border: none; border-radius: 0;">
+          <summary class="accordion-header" style="padding: clamp(20px, 3.5vw, 28px) clamp(24px, 4vw, 32px);">
+            <div>
+              <span class="section-badge" style="margin-bottom: 4px;">Procedura 05 • Clinica Pediatrica / Neonatale</span>
+              <h3 class="feature-title" style="margin: 0;">Procedura di Trasfusione Neonatale e Pediatrica</h3>
+            </div>
+            <span class="accordion-icon">+</span>
+          </summary>
+
+
+                <div class="accordion-body">
+            <div class="proc-alert">
+              <strong>Controllare nella richiesta:</strong>
+              <ul class="proc-list" style="margin-bottom: 6px;">
+                <li>peso del neonato;</li>
+                <li>quantità richiesta per unità;</li>
+                <li>numero di unità pediatriche richieste.</li>
+              </ul>
+              <strong>Flusso operativo con CT di Ancona:</strong>
+              <ul class="proc-list" style="margin-bottom: 0;">
+                <li>CROCIARE LA SACCA CON IL SIERO MATERNO E CON IL SIERO DEL NEONATO;</li>
+                <li>INVIARE LA SACCA AL CT DI ANCONA PER LA PREPARAZIONE DELLE ALIQUOTE PEDIATRICHE E PER EVENTUALE IRRADIAZIONE UTILIZZANDO L’ICONA “CAMIONCINO” SU TMM;</li>
+                <li>AL RITORNO DELLE ALIQUOTE DAL CT DI ANCONA, IMPORTARE LE SACCHE CON CODICE UNI;</li>
+                <li>INSERIRE LE ALIQUOTE PEDIATRICHE SULLA RICHIESTA TRASFUSIONALE PEDIATRICA.</li>
+              </ul>
+            </div>
+
+            <div class="proc-info">
+              <strong>NB:</strong> il sistema non chiederà di trasferire il cross match fatto sulla sacca madre, perché risulterà una nuova sacca (codice UNI diverso), quindi ricaricherà il cross match. <strong>NON EFFETTUARE L’ESAME MA RINVIARE IL CROSS MATCH GIA’ ESEGUITO SULLA SACCA MADRE DA VISION E FAR SUPERVISIONARE IL RISULTATO DAL DM IN TURNO.</strong>
+            </div>
+
+            <h4 class="proc-section-title">1.0 SCELTA DELL’EMOCOMPONENTE — Concentrato pediatrico</h4>
+            <ul class="proc-list">
+              <li><strong>Omogruppo o AB0 Rh compatibile:</strong> omogruppo o di gruppo AB0/Rh compatibile con il neonato e con il siero/plasma materno:
+                <ul style="margin-top: 4px; padding-left: 20px;">
+                  <li>RH D negativo nella Malattia Emolitica Feto Neonatale (MFNN) Rh D;</li>
+                  <li>Di gruppo 0 nella MFNN AB0;</li>
+                  <li>Le emazie devono essere prive degli Ag verso cui sono rivolti eventuali Ab irregolari identificati nel siero/plasma materno o del neonato.</li>
+                </ul>
+              </li>
+              <li><strong>Fenotipo Rh / Kell compatibile;</strong></li>
+              <li><strong>Unità raccolte entro 5 giorni dalla donazione;</strong></li>
+              <li><strong>CMV:</strong> tutti gli emocomponenti essendo leucodepleti pre-storage sono da considerare CMV-safe. In aggiunta scegliere donatori CMV IgG e IgM negativi;</li>
+              <li><strong>PC e RAI:</strong> fino a 4 mesi di età al 1° evento trasfusionale, su siero materno o, nei casi in cui non sia disponibile, su siero del neonato;</li>
+              <li>In caso di trasfusioni successive al 1° evento trasfusionale, è obbligatorio effettuare PC e RAI utilizzando il siero del neonato;</li>
+              <li><strong>Dose:</strong> personalizzata in base al peso corporeo del paziente secondo le indicazioni cliniche.</li>
+            </ul>
+
+            <h4 class="proc-section-title">2.0 IRRADIAZIONE</h4>
+            <ul class="proc-list">
+              <li>Irradiare CE e Pool PLT (l’irradiazione non è necessaria per il plasma) entro 5 giorni dalla donazione.</li>
+              <li>Gli emocomponenti irradiati devono essere utilizzati entro 24 ore dalla irradiazione.</li>
+              <li>Inviare l’unità al SIT di Ancona per l’irradiazione e al ritorno della stessa registrare il trattamento di irradiazione, prima di separare le unità pediatriche. (Se invece l’unità irradiata viene fornita dal SIT di Torrette, non si deve registrare il trattamento).</li>
+            </ul>
+
+            <h5 class="proc-subtitle">2.1 Indicazioni alla irradiazione di GR e PLT</h5>
+            <ul class="proc-list">
+              <li>Trasfusione intrauterina di GR e PLT;</li>
+              <li>Exsanguino trasfusione;</li>
+              <li>Trasfusione di GR e PLT in neonati con peso alla nascita &le; 1500 g e/o età gestazionale &le; 30 settimane;</li>
+              <li>Donazione di sangue da parente di I e II grado;</li>
+              <li>Neonati con immunodeficienza congenita o acquisita.</li>
+            </ul>
+
+            <h4 class="proc-section-title">3.0 TEST PRE-TRASFUSIONALI</h4>
+            <ul class="proc-list">
+              <li>PC e RAI: fino a 4 mesi di età su siero/plasma materno al 1° evento trasfusionale e/o su siero/plasma del neonato;</li>
+              <li>In caso di trasfusioni successive al 1° evento trasfusionale, è obbligatorio utilizzare il siero/plasma del neonato;</li>
+              <li>Fare la richiesta trasfusionale nella scheda sanitaria della madre per caricare le prove di compatibilità (PC).</li>
+            </ul>
+
+            <div class="back-top-wrapper">
+              <a href="#top" class="nav-btn secondary">↑ Torna alle procedure sopra</a>
+            </div>
+          </div>
+        </details>
+      </div>
+      <!-- ACCORDION 6: BLACK-OUT ED EMERGENZE TECNOLOGICHE -->
+	   <!-- ACCORDION 6: BLACK-OUT ED EMERGENZE TECNOLOGICHE -->
+      <div class="feature-card info-detail-box" style="padding: 0; overflow: hidden;">
+        <details class="custom-accordion" id="acc-blackout" style="border: none; border-radius: 0;">
+          <summary class="accordion-header" style="padding: clamp(20px, 3.5vw, 28px) clamp(24px, 4vw, 32px);">
+            <div>
+              <span class="section-badge" style="margin-bottom: 4px;">Procedura 06 • Continuità Operativa</span>
+              <h3 class="feature-title" style="margin: 0;">Gestione Black-out Rete, Guasto Analizzatore o Blocco SGI TMM</h3>
+            </div>
+            <span class="accordion-icon">+</span>
+          </summary>
+               <div class="accordion-body">
+            <h4 class="proc-section-title">1.0 CAMPO DI APPLICAZIONE</h4>
+            <p class="feature-text">
+              La presente IL si applica a tutti i casi di emergenza tecnologica per black out della rete internet e/o malfunzionamento dell’analizzatore automatico e/o blocco del SGI TMM.
+            </p>
+
+            <h4 class="proc-section-title">2.0 MALFUNZIONAMENTO DELLA RETE INTERNET</h4>
+            <p class="feature-text"><strong>A) Mancanza di collegamento VPN:</strong></p>
+            <ul class="proc-list">
+              <li>il DM di turno/reperibile si reca presso l'UO di appartenenza per utilizzare la rete Intranet Aziendale.</li>
+            </ul>
+
+            <p class="feature-text"><strong>B) Mancanza di collegamento VPN e/o Intranet Aziendale in caso di reale urgenza:</strong></p>
+            <ul class="proc-list">
+              <li>il DM di turno/reperibile telefona al reparto richiedente per informarsi del grado di urgenza della richiesta ed in caso in cui sussista un imminente pericolo per la vita del/la paziente e pertanto non si possa aspettare il tempo necessario all’esecuzione dei test pretrasfusionali, attiva la procedura di assegnazione in urgentissima;</li>
+              <li>attiva immediatamente il reperibile del CED.</li>
+            </ul>
+
+            <p class="feature-text"><strong>C) Mancanza di collegamento VPN e/o Intranet Aziendale in caso di richiesta procrastinabile:</strong></p>
+            <ul class="proc-list">
+              <li>il DM di turno/reperibile telefona al reparto richiedente per informarsi del grado di urgenza della richiesta ed in caso di richiesta procrastinabile attiva la procedura di esecuzione degli esami di immunoematologia con Vision con etichette di emergenza predisposte (<code>IL01SPRO1.7SOP01</code>);</li>
+              <li>l’assegnazione delle unità avviene tramite la compilazione dei moduli cartacei per l’utilizzo in black out;</li>
+              <li>il DM di turno/reperibile attiva comunque immediatamente il reperibile del CED.</li>
+            </ul>
+            <p class="feature-text">Il TSLB deve:</p>
+            <ul class="proc-list">
+              <li>accettare solo le richieste urgenti effettuate con la modulistica cartacea appositamente predisposta (<code>ALL02SPRO1.1SOP01</code> richiesta di EMAZIE; <code>ALL03SPRO1.1SOP01</code> richiesta di PIASTRINE; <code>ALL04SPRO1.1SOP01</code> richiesta di PLASMA);</li>
+              <li>identificare le provette con etichette barcode pre-stampate con sequenza numerica progressiva ed unica e inserire manualmente i profili esami IED su Vision. Caricare le prove di compatibilità direttamente su Vision, etichettando le unità da crociare con etichette prestampate;</li>
+              <li>effettuare la refertazione IED cartacea utilizzando la modulistica appositamente predisposta (<code>ALL01SPRO1.8SOP01</code>);</li>
+              <li>inviare con WhatsApp le seguenti foto: richiesta di emocomponenti, provetta etichettata con etichetta prestampata, schermata di Vision, referto di gruppo cartaceo, sacche assegnate e relativo modulo di assegnazione.</li>
+            </ul>
+            <p class="feature-text">Il DM deve:</p>
+            <ul class="proc-list">
+              <li>valutare l’appropriatezza della richiesta;</li>
+              <li>verificare la corrispondenza dei dati su richiesta, provetta e refertazione Vision;</li>
+              <li>controllare il referto di gruppo e le unità assegnate al paziente.</li>
+            </ul>
+
+            <h4 class="proc-section-title">3.0 MALFUNZIONAMENTO DELL’ANALIZZATORE AUTOMATICO</h4>
+            <p class="feature-text">Il TSLB:</p>
+            <ul class="proc-list">
+              <li>accetta la richiesta trasfusionale inviata dal reparto tramite TMM-Reparti;</li>
+              <li>fa chiamare dalla portineria il Dirigente di turno/reperibile e lo informa sullo stato dell'analizzatore;</li>
+              <li>effettua i test manualmente e inserisce la schedina nello strumento ORTHO OPTIX (<code>IO02SPRO1.2SOP01</code>);</li>
+              <li>fa chiamare dalla portineria il Dirigente di turno/reperibile per la convalida.</li>
+            </ul>
+            <p class="feature-text">Il Dirigente di turno/reperibile:</p>
+            <ul class="proc-list">
+              <li>si collega da remoto allo strumento ORTHO OPTIX, visiona l’immagine, convalida gli esami inseriti dal tecnico e convalida la richiesta trasfusionale.</li>
+            </ul>
+
+            <h4 class="proc-section-title">4.0 BLOCCO DEL SGI TMM</h4>
+            <p class="feature-text">
+              In caso di blocco del SGI TMM il TSLB deve informare tempestivamente il CED e chiederne l’intervento.
+            </p>
+
+            <h5 class="proc-subtitle">4.1 ACCETTAZIONE RICHIESTE TRASFUSIONALI</h5>
+            <p class="feature-text">
+              A causa del black out del SGI TMM i reparti devono fare le richieste di emocomponenti sui moduli cartacei predisposti per questa evenienza (<code>ALL02SPRO1.1SOP01</code> richiesta di EMAZIE; <code>ALL03SPRO1.1SOP01</code> richiesta di PIASTRINE; <code>ALL04SPRO1.1SOP01</code> richiesta di PLASMA). Le provette non possono essere etichettate con i barcodes emessi dal SGI ma il reparto richiedente deve comunque etichettare le provette seguendo le indicazioni di legge, ovvero:
+            </p>
+            <ul class="proc-list">
+              <li>deve essere effettuata la corretta identificazione del paziente;</li>
+              <li>l’operatore che effettua il prelievo deve riportare in modo chiaro e completo sulle provette contenenti i campioni di sangue: reparto d’appartenenza, cognome e nome del paziente, data di nascita del paziente, data del prelievo;</li>
+              <li>l’operatore che effettua il prelievo deve apporre la propria firma sulla provetta, preferibilmente al letto del paziente.</li>
+            </ul>
+            <p class="feature-text">Il TSLB deve:</p>
+            <ul class="proc-list">
+              <li>Verificare la completezza della richiesta cartacea e farne una copia;</li>
+              <li>Verificare che le provette corrispondano alle specifiche (etichettatura, tipo di provetta, qualità del prelievo);</li>
+              <li>Verificare la congruità dei dati tra richiesta e provette;</li>
+              <li>Rietichettare le provette con dei barcodes d’emergenza preparati per tale evenienza.</li>
+            </ul>
+
+            <h5 class="proc-subtitle">4.2 ESECUZIONE ESAMI IED</h5>
+            <p class="feature-text">
+              Nel caso in cui ci sia un blocco del SGI TMM e non ci sia quindi l’interfacciamento con Vision o ORTHO OPTIX i test possono essere effettuati manualmente dal TSLB (<code>IO07SPRO1.2SOP01</code>). Il TSLB:
+            </p>
+            <ul class="proc-list">
+              <li>Prepara i referti cartacei sui moduli predisposti a tale scopo (<code>ALL01SPRO1.8SOP01</code> Modulo cartaceo referto del gruppo T&amp;S o PC e <code>ALL02SPRO1.8SOP01</code> Modulo cartaceo assegnazione emocomponenti);</li>
+              <li>Timbra i referti con il timbro del reparto e scrive sotto la dicitura “il Dirigente”; “Visto” ed il nome del Dirigente reperibile;</li>
+              <li>Effettua le foto dei referti;</li>
+              <li>Manda le foto via WhatsApp oppure altra idonea applicazione al Dirigente per l’approvazione;</li>
+              <li>Effettua la fotocopia della etichetta della/e unità da assegnare per poterle scaricare in TMM dopo il black out.</li>
+            </ul>
+            <p class="feature-text">
+              Appena il SGI TMM è funzionante il TSLB e il Dirigente in turno/reperibile devono acquisire le immagini dei test effettuati manualmente ed inserirli su TMM (<code>IO07SPRO1.2SOP01</code>).
+            </p>
+
+            <h5 class="proc-subtitle">4.3 ASSEGNAZIONE EMOCOMPONENTI</h5>
+            <p class="feature-text">
+              In caso di blocco del SGI TMM l’assegnazione delle unità avviene tramite la compilazione dei moduli cartacei per l’utilizzo in blackout.
+            </p>
+            <ul class="proc-list">
+              <li><strong>Il TSLB deve:</strong> consegnare le unità assegnate corredate di Modulo cartaceo referto del gruppo sanguigno/T&amp;S o PC e di Modulo cartaceo di Assegnazione; effettuare l’assegnazione su TMM quando questo è nuovamente funzionante ed inviare copia regolare dei documenti emessi manualmente al reparto.</li>
+              <li><strong>Il Tecnico ed il Dirigente devono:</strong> refertare (N.B. la lettura del risultato deve essere effettuata da entrambe le figure) su Modulo cartaceo referto del gruppo sanguigno/T&amp;S o PC (<code>ALL01SPRO1.8SOP01</code>): fare 2 copie (una rimane al CT e una va consegnata al reparto); inserire i risultati su TMM quando questo è nuovamente funzionante.</li>
+              <li><strong>Il Tecnico deve:</strong> emettere il Modulo cartaceo di Assegnazione (<code>ALL02SPRO1.8SOP01</code>): fare 2 copie, una rimane al CT e 1 va consegnata al reparto (in sostituzione del Modulo di Assegnazione che verrà emesso e gestito come di norma quando TMM sarà nuovamente funzionante).</li>
+            </ul>
+            <div class="proc-info">
+              Nel caso in cui sia necessario trasferire campioni ematici o acquisire emocomponenti dal CRCC o da altri Servizi Trasfusionali, occorre attivare il sistema di trasporto predisposto per le urgenze.
+            </div>
+
+            <div class="back-top-wrapper">
+              <a href="#top" class="nav-btn secondary">↑ Torna alle procedure sopra</a>
+            </div>
+          </div>
+
+        </details>
+      </div>
+      <!-- ACCORDION 7: RICHIESTA TRASFUSIONALE URGENTISSIMA -->
+      <div class="feature-card info-detail-box urgentissima-card" style="padding: 0; overflow: hidden;">
+        <details class="custom-accordion" id="acc-urgentissima" style="border: none; border-radius: 0;">
+          <summary class="accordion-header" style="padding: clamp(20px, 3.5vw, 28px) clamp(24px, 4vw, 32px);">
+            <div>
+              <span class="section-badge" style="margin-bottom: 4px; background: rgba(186, 45, 41, 0.14); color: #ba2d29;">Procedura 07 • Emergenza Vitale (SPR01.8SOP01)</span>
+              <h3 class="feature-title" style="margin: 0;">Richiesta Trasfusionale Urgentissima (Orario Presidiato e Non Presidiato)</h3>
+            </div>
+            <span class="accordion-icon">+</span>
+          </summary>
+
+          <div class="accordion-body">
+            <h4 class="proc-section-title">1. SCOPO / 2. CAMPO D’APPLICAZIONE / 3. RESPONSABILITA’ / 4. DOCUMENTI DI RIFERIMENTO</h4>
+            <ul class="proc-list">
+              <li><strong>Scopo:</strong> Rendere le azioni da compiere, in caso d’emergenza trasfusionale, semplici e chiare.</li>
+              <li><strong>Campo d’applicazione:</strong> Tutte le situazioni di emergenza, notturna e/o festiva, in cui è necessaria la consegna immediata di sangue.</li>
+              <li><strong>Responsabilità:</strong> Medico dell’U.O. richiedente; personale delle UU.OO. richiedenti; personale del ST ognuno secondo le proprie competenze.</li>
+              <li><strong>Documenti di riferimento:</strong> DM 02/11/2015 – Procedura operativa standard del ST (<code>SPR01.8SOP01</code>).</li>
+            </ul>
+
+            <h4 class="proc-section-title">5. MODALITA’ OPERATIVE</h4>
+            <div class="proc-alert">
+              La richiesta di emazie urgentissima viene effettuata nel caso in cui sussista un imminente pericolo per la vita del/la paziente e pertanto non si possa aspettare il tempo necessario all’esecuzione dei test pretrasfusionali.
+            </div>
+
+            <h5 class="proc-subtitle">Schema di Assegnazione di Emocomponenti in Emergenza</h5>
+            <div class="proc-table-wrapper">
+              <table class="proc-table">
+                <thead>
+                  <tr>
+                    <th>Situazione del paziente</th>
+                    <th>Gruppo CE</th>
+                    <th>Gruppo Plasma</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Paziente non noto e campione di sangue non disponibile</td>
+                    <td><strong>0 Rh D negativo</strong></td>
+                    <td><strong>AB</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Paziente non noto e campione disponibile</td>
+                    <td><strong>0 omo Rh D</strong> (<strong>0 Rh D negativo</strong> in donne in età fertile)</td>
+                    <td><strong>AB</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Paziente noto e campione non disponibile</td>
+                    <td><strong>0 omo Rh D</strong></td>
+                    <td><strong>AB</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h5 class="proc-subtitle">5.1 Richiesta urgentissima in orario nel quale il Servizio Trasfusionale è presidiato</h5>
+            <p class="feature-text">
+              Il personale del reparto, che ravvisa la necessità di una trasfusione di emazie concentrate in regime di urgentissima, deve chiamare il Servizio Trasfusionale.
+            </p>
+            <p class="feature-text">Il Tecnico deve:</p>
+            <ul class="proc-list">
+              <li>prelevare dalla emoteca le sacche 0 Rh D negativo (oppure 0 Rh D positive vedi casi indicati nella <code>IO01SPRO1.8SOP01</code>);</li>
+              <li>ispezionare le unità per verificare qualsiasi anomalia (colore, perdite etc.);</li>
+              <li>se la richiesta è effettuata con TMM Reparti, viene accettata come da <code>IO02SPRO1.1SOP01</code>, in caso contrario, dalla scheda anagrafica del paziente, nell’archivio TMM, caricare la richiesta (inserire il reparto, il tipo ed il numero di emocomponenti richiesti, selezionare richiesta urgentissima);</li>
+              <li>in caso di gruppo del paziente sconosciuto o gruppo non coincidente, compare una finestra di avviso: premere il pulsante “Continua” per assegnare l’unità;</li>
+              <li>evidenziare l’unità da assegnare e confermare.</li>
+            </ul>
+
+            <h5 class="proc-subtitle">5.2 Richiesta urgentissima in orario nel quale il Servizio Trasfusionale NON è presidiato</h5>
+            <p class="feature-text">
+              Per poter sopperire a richieste trasfusionali urgentissime, anche in assenza di personale tecnico, la UOC di Medicina Trasfusionale ha corredato specifiche emoteche (a <strong>Jesi</strong> l’emoteca del Pronto Soccorso, a <strong>Senigallia</strong> e a <strong>Fabriano</strong> l’emoteca esterna al laboratorio <code>EM08</code> e <code>EM12B</code> rispettivamente) di <strong>4 unità di emazie concentrate di gruppo 0 ccdee kk</strong>.
+            </p>
+            <p class="feature-text">
+              Le emoteche sono accessibili a tutto il personale ospedaliero, a Senigallia e a Fabriano tramite apertura della porta d’ingresso del Servizio di Medicina Trasfusionale con il proprio badge o con la chiave situata nella Portineria del Presidio Ospedaliero.
+            </p>
+            <p class="feature-text">
+              Il personale del reparto, che ravvisa la necessità di una trasfusione di emazie concentrate in regime di urgentissima, deve:
+            </p>
+            <ul class="proc-list">
+              <li>avvisare telefonicamente (tramite chiamata dal centralino dell’Ospedale) il medico reperibile del Servizio Trasfusionale;</li>
+              <li>compilare accuratamente la richiesta di trasfusione “urgentissima” tramite TMM Reparti oppure utilizzando il modulo cartaceo (<code>ALL05SPRO1.1SOP01</code>);</li>
+              <li>ritirare le unità di 0 neg necessarie, ciascuna già accompagnata dal modello di assegnazione che, successivamente, il medico del reparto richiedente compilerà con l’anagrafica del ricevente e restituirà al SIT. <strong>Si raccomanda l’accurata chiusura dello sportello dell’emoteca per non pregiudicare la corretta conservazione delle altre unità di 0 neg;</strong></li>
+              <li><strong>Firmare e datare il foglio di accompagnamento delle sacche</strong>, nell’apposito spazio, in corrispondenza della sacca ritirata con data e ora;</li>
+              <li>appena possibile inviare un campione di sangue del paziente (provetta EDTA grande da 6 ml) al SIT; il personale già allertato dalla chiamata in regime di pronta disponibilità, provvederà ad eseguire le indagini immunoematologiche sul paziente per eventuali successive necessità trasfusionali.</li>
+            </ul>
+            <p class="feature-text">
+              Il Tecnico Reperibile provvede all’accettazione della richiesta ed allo scarico delle unità di emazie 0 Rh D negativo assegnate al paziente e rifornisce l’emoteca sguarnita con nuove unità di emazie concentrate di gruppo 0 Rh D negativo.
+            </p>
+
+            <div class="proc-alert">
+              Le emazie del gruppo 0 Rh negativo a disposizione nelle emoteche dedicate rappresentano un presidio inderogabile per i pazienti in imminente pericolo di vita che necessitano di trasfusione immediata, ma non possono essere utilizzate solo per l’ipotetico supporto trasfusionale di pazienti da trasferire/centralizzare e che hanno stazionato in ospedale per svariato tempo.<br><br>
+              In considerazione del fondamentale e delicato ruolo cui sono destinate le emoteche per le emergenze, che sono deputate al tempestivo utilizzo delle emazie 0 negativo per l’inderogabile supporto trasfusionale a pazienti in “imminente pericolo di vita” e, pertanto, in uso in situazioni critiche e di stress, per motivi di sicurezza trasfusionale ed al fine di evitare possibilità di errore per gli utilizzatori in emergenze notturne/festive, non si potrà utilizzare le suddette emoteche per la conservazione temporanea di unità di emazie assegnate ai pazienti.
+            </div>
+
+            <div class="back-top-wrapper">
+              <a href="#top" class="nav-btn secondary">↑ Torna alle procedure sopra</a>
+            </div>
+          </div>
+
+        </details>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<svg class="waves" xmlns="http://w3.org" xmlns:xlink="http://w3.org"
+  viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+  <defs>
+    <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+  </defs>
+  <g class="parallax">
+    <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(255,255,255,0.7)" />
+    <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(255,255,255,0.5)" />
+    <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(255,255,255,0.3)" />
+    <use xlink:href="#gentle-wave" x="48" y="7" fill="#ffffff" />
+  </g>
+</svg>
+
+<footer class="glass-footer">
+  <div class="footer-bottom">
+    <p class="copyright">© 2026 Jesi UO - Servizio Immunotrasfusionale. Tutti i diritti riservati.</p>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+function apriProcedura(idTarget) {
+  document.querySelectorAll('.custom-accordion').forEach(function (el) {
+    if (el.id !== idTarget) {
+      el.open = false;
+    }
+  });
+
+  var acc = document.getElementById(idTarget);
+  if (acc) {
+    acc.open = true;
+    setTimeout(function () {
+      acc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buon Uso del Sangue (PBM) | Trasfusionale Jesi</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+  /* Layout Guida BUS (Sidebar + Contenuto a destra) */
+.bus-workspace {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.bus-sidebar {
+  background: var(--background-alt);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 12px;
+  position: sticky;
+  top: 90px;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.bus-cat {
+  margin-bottom: 6px;
+}
+
+.bus-cat summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.2s;
+}
+
+.bus-cat summary::-webkit-details-marker { display: none; }
+.bus-cat summary:hover { background: rgba(37, 99, 235, 0.08); color: #2563eb; }
+
+.bus-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 0 6px 10px;
+}
+
+.bus-tab-btn {
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.bus-tab-btn:hover {
+  background: #ffffff;
+  color: #2563eb;
+}
+
+.bus-tab-btn.active {
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.bus-panel-area {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px 28px;
+  min-height: 460px;
+}
+
+.bus-pane {
+  display: none;
+  animation: fadeInBus 0.2s ease;
+}
+
+.bus-pane.active {
+  display: block;
+}
+
+.bus-pane h3 {
+  margin-top: 0;
+  color: var(--text-primary);
+  font-size: 20px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+.bus-pane h4 {
+  color: #2563eb;
+  font-size: 15px;
+  margin: 18px 0 8px;
+}
+
+.bus-pane p, .bus-pane li {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+@keyframes fadeInBus {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 860px) {
+  .bus-workspace {
+    grid-template-columns: 1fr;
+  }
+  .bus-sidebar {
+    position: static;
+    max-height: none;
+  }
+}
+
+</style>
+<style>
+.bus-cat-btn {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.bus-sublist {
+  display: flex !important;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 0 0 10px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, padding 0.32s ease;
+}
+
+.bus-sublist.is-open {
+  max-height: 420px;
+  opacity: 1;
+  padding: 6px 0 4px 10px;
+}
+
+.bus-sub-btn {
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.bus-sub-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+  transform: translateX(3px);
+}
+
+.bus-sub-btn.active-sub {
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+@keyframes fadeSlideBus {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bus-fade-in {
+  animation: fadeSlideBus 0.3s ease-out;
+}
+</style>
+
+</head>
+<body id="top">
+
+<!-- Barra di Navigazione -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../logo.png" alt="Logo Trasfusionale Jesi" class="logo-img">
+      <span>Trasfusionale Jesi</span>
+    </a>
+
+    <ul class="nav-menu">
+      <li><a href="donazione.html" class="nav-link">Donazione</a></li>
+      <li><a href="laboratorio.html" class="nav-link">Laboratorio</a></li>
+      <li><a href="emoderivati.html" class="nav-link active">Emoderivati</a></li>
+      <li><a href="ambulatorio.html" class="nav-link">Ambulatorio</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="contatti.html" class="nav-btn secondary">Contatti e Orari</a>
+      <a href="../index.html" class="nav-btn primary">Home</a>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+  <!-- Hero Section (senza bottoni) -->
+  <section class="hero-section showcase">
+    <video class="showcase-video" autoplay loop muted playsinline poster="anteprima-hero.jpg">
+    <source src="../images/plasma.webm" type="video/webm">
+    <!-- Facoltativo: tieni anche l'mp4 sotto se vuoi compatibilità con vecchi iPhone -->
+    <source src="nome-tuo-video.mp4" type="video/mp4">
+  </video>
+    
+    <div class="hero-container showcase-content">
+       <span class="section-badge">Patient Blood Management • AST Ancona</span>
+      <h1 class="page-title">Buon Uso del Sangue (PBM)</h1>
+      <p class="page-subtitle">
+        Strategia multidisciplinare centrata sul paziente per prevenire l'anemia, ridurre il fabbisogno trasfusionale e ottimizzare la sicurezza clinica presso l'Ospedale "Carlo Urbani" di Jesi.
+      </p>
+    </div>
+  </section>
+  <!-- Contenuto Principale -->
+  <section class="content-section">
+    <div class="content-container">
+
+      <!-- I 3 Pilastri del Patient Blood Management -->
+      <div class="feature-grid">
+        
+        <!-- Pilastro 1 -->
+        <div class="feature-card">
+          <div class="feature-card-body">
+            <span class="section-badge" style="margin-bottom: 10px;">1° Pilastro PBM</span>
+            <h3 class="feature-title">Ottimizzare l'Eritropoiesi</h3>
+            <p class="feature-text">
+              Identificare e trattare precocemente l'anemia (carenza di ferro, vitamina B12, folati) almeno 3–4 settimane prima di un intervento chirurgico elettivo tramite terapia marziale endovenosa/orale o agenti stimolanti l'eritropoiesi (ESA).
+            </p>
+          </div>
+        </div>
+
+        <!-- Pilastro 2 -->
+        <div class="feature-card">
+          <div class="feature-card-body">
+            <span class="section-badge" style="margin-bottom: 10px;">2° Pilastro PBM</span>
+            <h3 class="feature-title">Ridurre le Perdite Ematiche</h3>
+            <p class="feature-text">
+              Gestione mirata dei farmaci anticoagulanti e antiaggreganti, impiego di acido tranexamico (TXA) in chirurgia, tecniche chirurgiche e anestesiologiche mini-invasive, recupero intra-operatorio e limitazione dei prelievi ematici diagnostici superflui.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pilastro 3 -->
+        <div class="feature-card">
+          <div class="feature-card-body">
+            <span class="section-badge" style="margin-bottom: 10px;">3° Pilastro PBM</span>
+            <h3 class="feature-title">Tolleranza all'Anemia</h3>
+            <p class="feature-text">
+              Applicazione di soglie trasfusionali restrittive basate sui sintomi clinici e non sul solo valore di Hb, adozione della strategia <strong>Single Unit</strong> (1 unità alla volta con rivalutazione) e ottimizzazione dell'ossigenazione e della volemia.
+            </p>
+          </div>
+        </div>
+
+      </div>
+      <!-- Card Approfondimento: Alternative Terapeutiche e Sicurezza Trasfusionale -->
+      <div class="feature-card info-detail-box">
+        <div class="feature-card-body">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+            <div>
+              <span class="section-badge">Appropriatezza e Sicurezza</span>
+              <h2 class="detail-title" style="margin-bottom: 0;">Alternative alla Trasfusione e Prevenzione Complicanze</h2>
+            </div>
+            <button type="button" class="nav-btn primary" onclick="apriModalPbm()">
+              ⚡ Punti Chiave PBM
+            </button>
+          </div>
+
+          <p class="feature-text">
+            Ogni trasfusione non strettamente necessaria espone il paziente a rischi evitabili (sovraccarico circolatorio TACO, danno polmonare TRALI, alloimmunizzazione, infezioni). Prima di richiedere un emocomponente valutare sempre le alternative farmacologiche e l'accesso all'<strong>Ambulatorio Trasfusionale di Jesi</strong> per il trattamento dell'anemia sideropenica.
+          </p>
+
+          <div style="overflow-x: auto; margin-top: 20px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 14px; text-align: left;">
+              <thead>
+                <tr style="background: var(--background-alt); border-bottom: 2px solid var(--border-color);">
+                  <th style="padding: 14px 16px; font-weight: 700; color: var(--text-primary);">Situazione Clinica</th>
+                  <th style="padding: 14px 16px; font-weight: 700; color: var(--text-primary);">Intervento PBM Raccomandato</th>
+                  <th style="padding: 14px 16px; font-weight: 700; color: var(--text-primary);">Obiettivo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 14px 16px; font-weight: 700; color: #2563eb;">Anemia Sideropenica Pre-Operatoria o Cronica</td>
+                  <td style="padding: 14px 16px; color: var(--text-secondary);">Ferro endovenoso (es. carbossimaltosio ferrico) o orale programmato in ambulatorio</td>
+                  <td style="padding: 14px 16px; color: var(--text-primary);">Ripristino delle riserve marziali ed evitamento della trasfusione di emazie.</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 14px 16px; font-weight: 700; color: #2563eb;">Reversal Urgente Warfarin (AVK)</td>
+                  <td style="padding: 14px 16px; color: var(--text-secondary);">Concentrati di Complesso Protrombinico (CCP) + Vitamina K e.v.</td>
+                  <td style="padding: 14px 16px; color: var(--text-primary);">Correzione immediata dell'INR senza sovraccarico di volume da plasma.</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 14px 16px; font-weight: 700; color: #2563eb;">Paziente Anziano / Cardiopatico / Nefropatico</td>
+                  <td style="padding: 14px 16px; color: var(--text-secondary);">Strategia <em>Single Unit</em>, velocità di infusione lenta (2–3 ore/unità) e valutazione diuretica</td>
+                  <td style="padding: 14px 16px; color: var(--text-primary);">Prevenzione del sovraccarico circolatorio associato a trasfusione (<strong>TACO</strong>).</td>
+                </tr>
+                <tr>
+                  <td style="padding: 14px 16px; font-weight: 700; color: #2563eb;">Chirurgia Maggiore / Trauma / Ostetricia</td>
+                  <td style="padding: 14px 16px; color: var(--text-secondary);">Somministrazione tempestiva di Acido Tranexamico e monitoraggio viscoelastico</td>
+                  <td style="padding: 14px 16px; color: var(--text-primary);">Stabilizzazione del coagulo e riduzione del sanguinamento peri-operatorio.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="back-top-wrapper" style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            <a href="emoderivati.html" class="nav-btn primary">← Torna a Emoderivati</a>
+            <a href="criteri-emazie.html" class="nav-btn secondary">Criteri Emazie</a>
+            <a href="criteri-plasma.html" class="nav-btn secondary">Criteri PLASMASAFE</a>
+            <a href="criteri-piastrine.html" class="nav-btn secondary">Criteri Piastrine</a>
+          </div>
+        </div>
+      </div>
+<!-- CARD ORIZZONTALE MANUALE BUS AD ALBERO -->
+<div class="feature-card info-detail-box" id="manuale-bus" style="padding: 0; overflow: hidden;">
+  <div style="padding: 20px 24px; border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
+    <span class="section-badge" style="margin-bottom: 4px;">Raccomandazioni SIMTI • D.M. 2/11/2015</span>
+    <h2 class="detail-title" style="margin: 0;">Manuale Interattivo Buon Uso del Sangue</h2>
+  </div>
+
+  <div style="display: grid; grid-template-columns: minmax(250px, 300px) 1fr;">
+    <!-- BARRA LATERALE -->
+    <div style="background: #f8fafc; border-right: 1px solid #e2e8f0; padding: 14px; display: flex; flex-direction: column; gap: 6px; max-height: 650px; overflow-y: auto;">
+
+      <!-- 1. SANGUE -->
+      <div>
+        <button type="button" class="bus-cat-btn" onclick="toggleBusCat('grp-sangue', this)" style="width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #2563eb;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;"><span>1. Sangue (6)</span><span>▾</span></button>
+        <div id="grp-sangue" class="bus-sublist" style="display:flex;flex-direction:column;gap:4px;padding:6px 0 4px 10px;">
+          <button type="button" class="bus-sub-btn active-sub" onclick="apriVoceBus('s-cronica', this)">• Anemia cronica</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('s-chir', this)">• Anemia chirurgica</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('s-acuta', this)">• Anemia acuta</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('s-particolari', this)">• Indicazioni particolari</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('s-irradiati', this)">• GR irradiati</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('s-specifici', this)">• Trattamenti specifici</button>
+        </div>
+      </div>
+
+      <!-- 2. PLASMA -->
+      <div>
+        <button type="button" class="bus-cat-btn" onclick="toggleBusCat('grp-plasma', this)" style="width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;color:#1e293b;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;"><span>2. Plasma / PLASMASAFE (7)</span><span>▸</span></button>
+        <div id="grp-plasma" class="bus-sublist" style="display:none;flex-direction:column;gap:4px;padding:6px 0 4px 10px;">
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('p-def', this)">• Definizione</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('p-tipi', this)">• Tipi (PFC, S/D, MB)</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('p-ind-pfc', this)">• Indicazioni PFC</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('p-ind-ps', this)">• Indicazioni PLASMASAFE</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('p-avv-ps', this)">• Avvertenze PLASMASAFE</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('p-pos', this)">• Posologia</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('p-reazioni', this)">• Terapia Reazioni</button>
+        </div>
+      </div>
+
+      <!-- 3. PIASTRINE -->
+      <div>
+        <button type="button" class="bus-cat-btn" onclick="toggleBusCat('grp-plt', this)" style="width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;color:#1e293b;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;"><span>3. Piastrine (6)</span><span>▸</span></button>
+        <div id="grp-plt" class="bus-sublist" style="display:none;flex-direction:column;gap:4px;padding:6px 0 4px 10px;">
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('plt-def', this)">• Definizione</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('plt-ind', this)">• Indicazioni</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('plt-inapp', this)">• Indicazioni inappropriate</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('plt-spec', this)">• Trattamenti specifici</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('plt-refr', this)">• Refrattarietà</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('plt-tips', this)">• Posologia e Reazioni</button>
+        </div>
+      </div>
+
+      <!-- 4. IMMUNOGLOBULINE -->
+      <div>
+        <button type="button" class="bus-cat-btn" onclick="toggleBusCat('grp-ig', this)" style="width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;color:#1e293b;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;"><span>4. Immunoglobuline (5)</span><span>▸</span></button>
+        <div id="grp-ig" class="bus-sublist" style="display:none;flex-direction:column;gap:4px;padding:6px 0 4px 10px;">
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('ig-def', this)">• Definizione</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('ig-ind', this)">• Indicazioni</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('ig-nonrac', this)">• Uso non raccomandato</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('ig-inapp', this)">• Uso inappropriato</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('ig-eff', this)">• Effetti collaterali</button>
+        </div>
+      </div>
+      <!-- 5. ANTITROMBINA -->
+      <div>
+        <button type="button" class="bus-cat-btn" onclick="toggleBusCat('grp-at', this)" style="width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;color:#1e293b;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;"><span>5. Antitrombina (3)</span><span>▸</span></button>
+        <div id="grp-at" class="bus-sublist" style="display:none;flex-direction:column;gap:4px;padding:6px 0 4px 10px;">
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('at-def', this)">• Definizione</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('at-ind', this)">• Indicazioni</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('at-dose', this)">• Calcolo della dose</button>
+        </div>
+      </div>
+
+      <!-- 6. ALBUMINA -->
+      <div>
+        <button type="button" class="bus-cat-btn" onclick="toggleBusCat('grp-alb', this)" style="width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;color:#1e293b;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;"><span>6. Albumina (4)</span><span>▸</span></button>
+        <div id="grp-alb" class="bus-sublist" style="display:none;flex-direction:column;gap:4px;padding:6px 0 4px 10px;">
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('alb-def', this)">• Definizione</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('alb-app', this)">• Indicazioni appropriate</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('alb-occ', this)">• Indicazioni occ. appropriate</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('alb-inapp', this)">• Indicazioni inappropriate</button>
+        </div>
+      </div>
+
+      <!-- 7. USO NON TRASFUSIONALE -->
+      <div>
+        <button type="button" class="bus-cat-btn" onclick="toggleBusCat('grp-nontrasf', this)" style="width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;color:#1e293b;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;"><span>7. Uso Non Trasfusionale (4)</span><span>▸</span></button>
+        <div id="grp-nontrasf" class="bus-sublist" style="display:none;flex-direction:column;gap:4px;padding:6px 0 4px 10px;">
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('nt-def', this)">• Definizione</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('nt-prod', this)">• Prodotti utilizzabili</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('nt-prel', this)">• Modalità di prelievo</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('nt-ind', this)">• Indicazioni</button>
+        </div>
+      </div>
+
+      <!-- 8. NEONATO -->
+      <div>
+        <button type="button" class="bus-cat-btn" onclick="toggleBusCat('grp-neo', this)" style="width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;color:#1e293b;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;"><span>8. Neonato (4)</span><span>▸</span></button>
+        <div id="grp-neo" class="bus-sublist" style="display:none;flex-direction:column;gap:4px;padding:6px 0 4px 10px;">
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('neo-scelta', this)">• Scelta emocomponenti</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('neo-test', this)">• Test pre-trasfusionali</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('neo-comp', this)">• Prove di compatibilità</button>
+          <button type="button" class="bus-sub-btn" onclick="apriVoceBus('neo-prec', this)">• Precauzioni</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AREA CONTENUTO A DESTRA -->
+    <div id="bus-content-area" style="padding: 24px 28px; font-size: 14.5px; line-height: 1.65; color: #334155;">
+      <!-- Il testo della sotto-voce selezionata compare qui -->
+    </div>
+  </div>
+</div>
+<style>
+.bus-sub-btn { text-align:left; padding:7px 10px; border-radius:8px; border:none; background:transparent; color:#475569; font-size:13px; font-weight:500; cursor:pointer; }
+.bus-sub-btn:hover { background:#e2e8f0; color:#0f172a; }
+.bus-sub-btn.active-sub { background:#dbeafe; color:#1d4ed8; font-weight:700; }
+</style>
+
+<script>
+const datiBus = {
+     "s-cronica": "<h3>Anemia cronica</h3><p>Valutare sintomi, età, riserva cardiopolmonare e rapidità di insorgenza.</p><ul><li><b>&lt; 8 g/dL:</b> generalmente indicata (Hct ~20%).</li><li><b>8–9 g/dL:</b> solo con ridotto compenso cardio-respiratorio o vascolare.</li><li><b>9–9,5 g/dL:</b> talassemici; fino a 10 g/dL in chemio/radioterapia sintomatica.</li><li><b>&gt; 10 g/dL:</b> non giustificata salvo rarissime eccezioni.</li></ul>",
+  "s-chir": "<h3>Anemia chirurgica</h3><p>Valutare entità dell'intervento, perdite attese e comorbidità.</p><ul><li><b>&lt; 7 g/dL:</b> generalmente indicata (&lt; 8 g/dL nei cardiopatici).</li><li><b>7–10 g/dL:</b> solo se presenti sintomi di anemia o rischio ischemico.</li><li><b>&gt; 10 g/dL:</b> quasi mai appropriata.</li></ul><p>Valutare alternative autologhe (predeposito, emodiluizione, recupero intra/post-operatorio) e protocolli MSBOS.</p>",
+  "s-acuta": "<h3>Anemia acuta</h3><p>Priorità al ripristino volemico con cristalloidi/colloidi.</p><ul><li><b>Hb &lt; 6 g/dL:</b> trasfusione sempre indicata; <b>6–10 g/dL:</b> valutare clinica ed emodinamica.</li><li><b>Perdite ematiche:</b> Classe I (&lt; 750 mL) e II (750–1500 mL) non necessaria senza anemia preesistente; Classe III (1500–2000 mL) probabile; Classe IV (&gt; 2000 mL) necessaria.</li></ul>",
+    "s-particolari": "<h3>Indicazioni particolari</h3><ul><li><b>Oncologia:</b> soglia a 9–10 g/dL durante chemio/radioterapia se l'eritropoietina non è utilizzabile.</li><li><b>Emoglobinopatie:</b> target 9–9,5 g/dL nella talassemia; emazie prive di HbS (o eritroexchange) nella drepanocitosi sotto 7 g/dL.</li><li><b>Neonatologia e piastrinopenia:</b> soglia 10–13 g/dL nel neonato (aliquote 25–100 mL); Hct intorno al 30% nel piastrinopenico per favorire l'emostasi.</li></ul>",
+  "s-irradiati": "<h3>GR irradiati (25–50 Gy)</h3><p>Inattivano i linfociti T prevenendo la GvHD trasfusionale (irradiare entro 14 gg dal prelievo; trasfondere entro 28 gg, o entro 48 ore nel neonato/rischio iperkaliemia).</p><ul><li><b>Indicati:</b> neonati &lt; 1.500 g o &le; 30 sett., trasfusione intrauterina, immunodeficit cellulari, trapianto CSE, linfoma di Hodgkin, terapia con analoghi delle purine e donazioni da parenti I–II grado.</li><li><b>Non necessari:</b> HIV, anemia aplastica, trapianto d'organo solido, leucemie acute e tumori solidi non trattati con purine.</li></ul>",
+  "s-specifici": "<h3>Trattamenti specifici</h3><ul><li><b>Leucodepleti:</b> prevengono reazioni febbrili non emolitiche, alloimmunizzazione HLA e trasmissione di CMV (obbligatori in gravidanza, trapianto CSE e neonati/lattanti).</li><li><b>Lavati:</b> indicati nel deficit di IgA con anti-IgA e nelle reazioni allergiche o febbrili severe ricorrenti non responsive a premedicazione.</li><li><b>Congelati:</b> riservati a pazienti con fenotipi eritrocitari rari o quadri immunoematologici complessi.</li></ul>",
+    "p-def": "<h3>Definizione</h3><p>Emocomponente ottenuto da sangue intero o plasmaferesi, congelato entro limiti controllati per preservare i fattori labili della coagulazione (almeno 70% di Fattore VIIIc e inibitori fisiologici). Indicato esclusivamente per correggere deficit coagulativi documentati associati a emorragia in atto o grave rischio emorragico.</p>",
+  "p-tipi": "<h3>Tipi di Plasma</h3><ul><li><b>PFC (Plasma Fresco Congelato):</b> da sangue intero o aferesi (terapeuticamente equivalenti), eventuale quarantena &ge; 4 mesi.</li><li><b>PLASMASAFE (PFC S/D):</b> pool inattivato con Solvente/Detergente; contenuto proteico standardizzato (45–70 mg/mL, ogni fattore &ge; 0,5 UI/mL) e drastica riduzione di reazioni immunologiche/TRALI.</li><li><b>PFC Blu di Metilene (MB):</b> inattivazione virale fotochimica su singola unità.</li></ul>",
+  "p-ind-pfc": "<h3>Indicazioni PFC</h3><p>Deficit fattoriali congeniti (senza concentrato specifico) o acquisiti multipli con <b>PT o aPTT ratio &gt; 1,5</b> (soglia di riferimento pratica <b>&gt; 1,8</b>) in caso di:</p><ul><li>Sanguinamento in atto o chirurgia/procedure invasive in epatopatia;</li><li>Coagulazione Intravascolare Disseminata (CID) acuta con emorragia;</li><li>Trasfusione massiva con sanguinamento microvascolare;</li><li>Reversal di anticoagulanti anti-Vitamina K solo se non disponibili i Concentrati di Complesso Protrombinico (CCP, prima scelta);</li><li>Liquido di sostituzione nelle microangiopatie trombotiche (PTT, SEU, HELLP).</li></ul>",
+  "p-ind-ps": "<h3>Indicazioni PLASMASAFE</h3><ul><li>Deficit combinati dei fattori della coagulazione (CID, grave epatopatia, trasfusioni massive);</li><li>Terapia sostitutiva in emergenza di deficit singoli (es. Fattore V o XI) in assenza del concentrato specifico;</li><li>Rapida risoluzione dell'effetto degli anticoagulanti orali quando la Vitamina K è insufficiente;</li><li>Porpora Trombotica Trombocitopenica (PTT) e plasmaferesi intensive con emorragie gravi.</li></ul>",
+    "p-avv-ps": "<h3>Avvertenze PLASMASAFE</h3><ul><li><b>Controindicazioni assolute:</b> ipersensibilità alle proteine plasmatiche, deficit severo di <b>Proteina S</b>, deficit di <b>IgA con anticorpi anti-IgA</b>. Non usare nella malattia di von Willebrand né nel deficit di alfa2-antiplasmina.</li><li><b>Divieti d'uso:</b> non utilizzare come plasma expander in assenza di coagulopatia documentata; non miscelare con altri farmaci né infondere nella stessa linea con soluzioni contenenti calcio.</li><li><b>Compatibilità e Tracciabilità:</b> somministrare in compatibilità <b>AB0</b> (gruppo <b>AB</b> utilizzabile come universale in emergenza; non richiesta compatibilità Rh né profilassi anti-D). Registrare obbligatoriamente <b>nome e numero di lotto</b>.</li></ul>",
+  "p-pos": "<h3>Posologia e Scongelamento</h3><ul><li><b>Posologia:</b> 10–15 mL/kg (dose iniziale standard 12–15 mL/kg per incrementare i fattori di ~25%; sacche PLASMASAFE da 200 mL). Nella PTT sostituire l'intero volume plasmatico.</li><li><b>Velocità:</b> &le; 1 mL/kg/minuto (&le; 0,020–0,025 mmol citrato/kg/min) per prevenire tossicità da citrato.</li><li><b>Scongelamento e Validità:</b> scongelare a 35–37°C (non superare mai 37°C); dopo lo scongelamento PLASMASAFE va infuso entro <b>4 ore a 20–25°C</b> oppure entro <b>8 ore a +4°C</b>. <b>Non ricongelare mai</b>.</li></ul>",
+  "p-reazioni": "<h3>Terapia Reazioni</h3><ul><li><b>Nausea / sintomi soggettivi lievi:</b> ridurre la velocità o sospendere temporaneamente fino a risoluzione.</li><li><b>Orticaria / rossore cutaneo:</b> interrompere l'infusione e somministrare antistaminici.</li><li><b>Ipotensione / tachicardia / dispnea:</b> interrompere subito e somministrare glucocorticoidi e.v.</li><li><b>Shock anafilattico:</b> adrenalina 0,1–0,5 mg s.c./i.m., glucocorticoidi alte dosi e.v., ossigeno, espansione volemica (e vasopressori se persistente).</li><li><b>Tossicità da citrati (ipocalcemia/parestesie):</b> rallentare/sospendere e infondere <b>Calcio Gluconato 10% e.v.</b> (10 mL per litro di plasma infuso).</li></ul>",
+    "plt-def": "<h3>Definizione e Tipologie</h3><p>I concentrati piastrinici (CP) sono conservati in agitazione continua a <b>+20/+24°C per massimo 5 giorni</b> (mai in frigorifero):</p><ul><li><b>CP da singola unità di sangue intero:</b> 0,45–0,85 &times; 10<sup>11</sup> PLT (dose adulto: ~1 unità ogni 10 kg).</li><li><b>CP da pool di buffy-coat (5–6 unità):</b> contenuto minimo <b>2,5 &times; 10<sup>11</sup> PLT</b> (spesso in soluzione additiva).</li><li><b>CP da piastrinoaferesi:</b> contenuto minimo <b>3 &times; 10<sup>11</sup> PLT</b> (2 &times; 10<sup>11</sup> se multicomponente).</li><li><b>PLT crioconservate:</b> conta post-scongelamento &gt; 40% del valore iniziale.</li></ul>",
+  "plt-ind": "<h3>Indicazioni e Soglie</h3><ul><li><b>&le; 10.000/&mu;L:</b> profilassi nel paziente stabile senza fattori di rischio (<b>&le; 5.000/&mu;L</b> nella leucemia acuta stabile ad alto rischio di alloimmunizzazione, esclusa FAB M3).</li><li><b>&le; 20.000/&mu;L:</b> profilassi in presenza di febbre &gt; 38,5°C, sepsi, aspergillosi invasiva, terapia con amfotericina B, coagulopatia, rapido calo piastrinico o GB &gt; 75.000/&mu;L.</li><li><b>&le; 50.000/&mu;L:</b> sanguinamento attivo, chirurgia maggiore o manovre invasive (rachicentesi, epidurale, biopsia epatica, endoscopia con biopsia, CVC) e CID acuta con emorragia.</li><li><b>&le; 100.000/&mu;L:</b> neurochirurgia e chirurgia oculistica.</li></ul>",
+  "plt-inapp": "<h3>Indicazioni inappropriate</h3><p>La trasfusione di piastrine è <b>controindicata o inappropriata</b> (salvo emorragia a rischio di vita) in:</p><ul><li>Porpora Trombotica Trombocitopenica (PTT), sindrome emolitico-uremica (SEU) e sindrome HELLP (rischio di aggravamento trombotico);</li><li>Trombocitopenia Indotta da Eparina (HIT);</li><li>Trombocitopenia immune (ITP / morbo di Werlhof) senza sanguinamento maggiore;</li><li>CID cronica compensata, porpora post-trasfusionale e profilassi durante circolazione extracorporea o trasfusione massiva.</li></ul>",
+    "plt-spec": "<h3>Trattamenti specifici</h3><ul><li><b>Leucodeplete:</b> prevengono alloimmunizzazione HLA/refrattarietà, reazioni febbrili non emolitiche e trasmissione di CMV (obbligatorie in oncoematologia, trapianto CSE, gravidanza e neonati/lattanti).</li><li><b>Irradiate (25–50 Gy):</b> prevengono la TA-GvHD (l'irradiazione non modifica la scadenza di 5 giorni). Obbligatorie per trapianto CSE, SCID, linfoma di Hodgkin, analoghi purine, neonati &lt; 1.500 g, donazioni da consanguinei I–II grado e PLT HLA/crossmatch-compatibili.</li><li><b>Lavate:</b> per pazienti con reazioni allergiche severe ricorrenti o deficit di IgA con anti-IgA (infondere nel più breve tempo possibile).</li><li><b>Crioconservate:</b> riservate a pazienti alloimmunizzati quando non sono immediatamente disponibili donatori HLA/HPA compatibili.</li></ul>",
+  "plt-refr": "<h3>Refrattarietà (CCI)</h3><p>Valutare l'incremento corretto (CCI) in due o più occasioni consecutive:</p><ul><li><b>CCI ridotto già a 1 ora (&lt; 7.500):</b> suggerisce <b>refrattarietà immunologica</b> (anticorpi anti-HLA di classe I o anti-HPA-1a). Indagare anticorpi anti-piastrine e richiedere PLT fresche (&lt; 48 ore), AB0-identiche o HLA/crossmatch-compatibili (Fattore VIIa ricombinante nella tromboastenia di Glanzmann).</li><li><b>CCI normale a 1 ora ma ridotto a 20–24 ore (&lt; 4.500):</b> suggerisce <b>cause non immunologiche</b> (febbre, sepsi, splenomegalia, CID, sanguinamento attivo, amfotericina B). Trattare la causa e frazionare la dose giornaliera.</li></ul>",
+  "plt-tips": "<h3>Posologia, AB0/Rh e Reazioni</h3><ul><li><b>Compatibilità AB0 e Rh:</b> preferire PLT AB0-compatibili. Nelle donne RhD negative in età fertile trasfuse con PLT RhD positive somministrare <b>250 UI (50 &mu;g) di Ig anti-D</b> sottocute entro 72 ore (copre fino a 5 dosi in 6 settimane).</li><li><b>Somministrazione:</b> infondere in <b>45–60 minuti</b> (completare comunque entro 2–2,5 ore); restituire subito al SIMT se non utilizzate.</li><li><b>Reazioni febbrili:</b> non premedicare di routine. Se febbre lieve isolata: rallentare e paracetamolo; se sintomi gravi (brividi intensi, ipotensione, dispnea): sospendere subito, idrocortisone 100 mg e.v., allertare il SIMT ed eseguire emocolture (rischio contaminazione batterica).</li></ul>",
+    "ig-def": "<h3>Definizione</h3><p>Preparati di immunoglobuline umane (IVIG endovenose o SCIG sottocutanee) purificati da pool plasmatici mediante processi multipli di inattivazione virale, con emivita di circa 18–32 giorni.</p>",
+  "ig-ind": "<h3>Indicazioni</h3><ul><li><b>Terapia sostitutiva:</b> deficit anticorpali primari e secondari (0,2–0,8 g/kg ogni 2–4 settimane per mantenere le IgG sieriche sopra 5 g/L).</li><li><b>Immunomodulazione:</b> porpora trombocitopenica immune (PTI) con sanguinamento o pre-chirurgia, malattia di Kawasaki (1,6–2 g/kg + ASA) e sindrome di Guillain-Barré (0,4 g/kg/die per 3–7 giorni).</li><li><b>Trapianto allogenico:</b> profilassi anti-infettiva e GvHD (0,5 g/kg/settimana).</li></ul>",
+  "ig-nonrac": "<h3>Uso non raccomandato</h3><p>Impiego non indicato di routine, ma valutabile in casi selezionati: citopenie autoimmuni, miastenia grave, sclerosi multipla, dermatomiosite, vasculiti e desensibilizzazione pre-trapianto renale.</p>",
+    "ig-inapp": "<h3>Uso inappropriato</h3><p>Non indicate in Porpora Trombotica Trombocitopenica (PTT), sindrome uremico-emolitica (SEU), artrite reumatoide, ustioni (profilassi delle infezioni) e insufficienza renale acuta.</p>",
+  "ig-eff": "<h3>Effetti collaterali</h3><p>Possibili cefalea, brividi, febbre, nausea, ipotensione o anafilassi (rischio elevato nel deficit grave di IgA con anti-IgA), eventi tromboembolici negli anziani o ipovolemici, meningite asettica transitoria e sofferenza renale da stabilizzanti.</p>",
+  "at-def": "<h3>Definizione</h3><p>Glicoproteina plasmatica prodotta dal fegato (famiglia delle serpine) che inibisce principalmente trombina e Fattore Xa, impiegata come terapia sostitutiva nelle carenze congenite e acquisite.</p>",
+  "at-ind": "<h3>Indicazioni</h3><p>Deficit congenito in situazioni ad alto rischio trombotico (chirurgia maggiore, parto o aborto, traumi, immobilizzazione) o trombosi in atto in associazione a eparina; deficit acquisito grave in corso di CID associata a sepsi severa.</p>",
+  "at-dose": "<h3>Calcolo della dose</h3><p>Formula: <b>Unità di AT = Peso (kg) &times; [Livello desiderato (%) &minus; Attività dosata (%)] / 1,5</b> (1 UI/kg incrementa l'attività plasmatica di circa l'1,5%). Monitorare l'attività plasmatica ogni 12–48 ore.</p>",
+    "alb-def": "<h3>Definizione</h3><p>Principale determinante della pressione oncotica plasmatica (~80% dell'attività osmotica) e vettore di sostanze endogene ed esogene. Le soluzioni al <b>5%</b> sono iso-oncotiche, mentre quelle al <b>20–25%</b> sono iper-oncotiche (emivita esogena: 12–16 ore; attività oncotica adeguata con albuminemia &ge; 2,0 g/dL e proteine totali &ge; 3,5 g/dL).</p>",
+  "alb-app": "<h3>Indicazioni appropriate</h3><ul><li><b>Paracentesi evacuativa (&gt; 5 L):</b> 5 g di albumina per litro di liquido ascitico estratto (preferire soluzioni al 20–25% al termine della procedura) per prevenire disfunzione circolatoria e renale.</li><li><b>Plasmaferesi terapeutica:</b> per scambi plasmatici &gt; 20 mL/kg in singola seduta (o &gt; 20 mL/kg/settimana in sedute ravvicinate).</li><li><b>Peritonite Batterica Spontanea (PBS) in cirrosi:</b> in associazione alla terapia antibiotica per ridurre il rischio di sindrome epato-renale e mortalità.</li></ul>",
+  "alb-occ": "<h3>Indicazioni occasionalmente appropriate</h3><ul><li><b>Sindrome epato-renale:</b> in associazione a farmaci vasocostrittori.</li><li><b>Sindrome nefrosica:</b> solo con albuminemia &lt; 2 g/dL associata a ipovolemia marcata, edema polmonare acuto o insufficienza renale acuta (a breve termine con diuretici).</li><li><b>Ustioni estese (&gt; 30% superficie corporea):</b> solo trascorse le prime 24 ore.</li><li><b>Post-trapianto di fegato e shock emorragico:</b> rispettivamente per perdite ascitiche con albumina &lt; 2,5 g/dL (Hct &gt; 30%) o shock emorragico non responsivo a cristalloidi/colloidi (albumina 5%).</li></ul>",
+  "alb-inapp": "<h3>Indicazioni inappropriate</h3><p>L'albumina <b>non è indicata</b> in caso di: albuminemia &gt; 2,5 g/dL, ipoalbuminemia isolata senza edemi/ipotensione, malnutrizione/supporto nutrizionale, cicatrizzazione ferite, shock non emorragico, ascite responsiva ai diuretici, ustioni nelle prime 24 ore, enteropatie protido-disperdenti e pancreatiti acute o croniche.</p>",
+    "nt-def": "<h3>Definizione</h3><p>Emocomponenti autologhi o allogenici (D.M. 2 Novembre 2015) non destinati alla trasfusione, ma all'impiego topico su cute/mucose, infiltrazione intra-tissutale o applicazione chirurgica locale per favorire la rigenerazione tissutale e l'angiogenesi. La richiesta è riservata a medici o odontoiatri (per le rispettive competenze).</p>",
+  "nt-prod": "<h3>Prodotti utilizzabili</h3><ul><li><b>Concentrato piastrinico (PRP, autologo o allogenico):</b> ottenuto da sangue intero, aferesi o dispositivi dedicati; utilizzabile fresco o congelato (eventualmente con trombina accessoria).</li><li><b>Gel piastrinico (autologo o allogenico):</b> derivato dal concentrato piastrinico previa attivazione della cascata coagulativa (in sede di applicazione o allestito dal SIMT).</li><li><b>Collirio di siero autologo:</b> ottenuto dalla separazione del siero dopo coagulazione del prelievo autologo.</li><li><b>Concentrato piastrinico-collirio:</b> prodotto mediante lisi controllata del concentrato piastrinico autologo.</li></ul>",
+  "nt-prel": "<h3>Modalità di prelievo</h3><ul><li><b>Prodotti allogenici:</b> allestiti esclusivamente presso i Servizi Trasfusionali da normali donazioni validate e tracciate con codice identificativo univoco.</li><li><b>Prodotti autologhi:</b> ottenuti da pazienti privi di rischio di batteriemia. Per volumi di prelievo &gt; 200 mL si applicano i criteri di eleggibilità del predeposito; per volumi &gt; 300 mL valutare la reinfusione della quota eritrocitaria.</li><li><b>Validazione biologica:</b> obbligatoria all'inizio del ciclo terapeutico (validità 30 giorni); omissibile solo se prelievo, produzione e applicazione avvengono in un'unica seduta senza conservazione.</li></ul>",
+  "nt-ind": "<h3>Indicazioni</h3><ul><li><b>Vulnologia:</b> ulcere diabetiche, ulcere vascolari croniche e ferite difficili (riduzione flogosi e stimolo della granulazione).</li><li><b>Ortopedia:</b> trattamento infiltrativo di epicondiliti, lesioni della cuffia dei rotatori, legamento crociato anteriore, tendine d'Achille e pseudoartrosi/perdite ossee.</li><li><b>Chirurgia maxillo-facciale e odontostomatologia:</b> rialzo del seno mascellare, implantologia e difetti ossei.</li><li><b>Oculistica:</b> ustioni della superficie oculare, ulcere corneali (lisato piastrinico) e sindrome dell'occhio secco severa (collirio di siero autologo).</li></ul>",
+    "neo-scelta": "<h3>Scelta degli emocomponenti</h3><ul><li><b>Donatori e Leucodeplezione:</b> utilizzare esclusivamente emocomponenti da donatori periodici, sempre <b>leucodepleti prestorage</b> (GB &lt; 1 &times; 10<sup>6</sup>/unità) e <b>CMV-safe</b>.</li><li><b>Aliquote pediatriche:</b> frazionare la singola unità in più sacche satellite (25–100 mL) per ridurre l'esposizione a più donatori.</li><li><b>Irradiazione (25–50 Gy):</b> obbligatoria per trasfusione intrauterina (TIU), neonati con peso &le; 1.500 g o età gestazionale &le; 30 settimane, immunodeficit congeniti/acquisiti, candidati a CSE e donazioni da parenti di I–II grado (non necessaria per il plasma). Trasfondere entro 24–48 ore dall'irradiazione per prevenire iperkaliemia.</li></ul>",
+  "neo-test": "<h3>Test pre-trasfusionali</h3><ul><li><b>Sulla madre (se disponibile):</b> determinazione fenotipo <b>AB0/Rh</b> e ricerca anticorpi irregolari antieritrocitari (<b>TAI</b>).</li><li><b>Sul neonato:</b> determinazione fenotipo <b>AB0/Rh</b> (confermata su secondo campione) e test dell'antiglobulina diretto (<b>TAD</b>; se positivo, eseguire eluizione e identificazione dell'anticorpo).</li><li><b>Validità fino a 4 mesi:</b> se TAD e ricerca anticorpi irregolari iniziali sono negativi, nei neonati/lattanti sottoposti a ripetute trasfusioni di piccoli volumi non è necessario ripetere i test pre-trasfusionali fino al compimento dei 4 mesi di vita.</li></ul>",
+  "neo-comp": "<h3>Prove di compatibilità</h3><ul><li><b>Primo evento trasfusionale:</b> utilizzare preferibilmente siero/plasma materno per la ricerca anticorpi e l'eventuale prova crociata; se non disponibile, impiegare siero/plasma neonatale (o l'eluato eritrocitario in caso di TAD positivo).</li><li><b>Trasfusioni successive:</b> la prova crociata con siero/plasma del neonato è obbligatoria per legge dopo il primo evento trasfusionale anche se i test iniziali erano negativi.</li></ul>",
+  "neo-prec": "<h3>Precauzioni e Anemie Neonatali</h3><ul><li><b>Tipizzazione e Volumi:</b> il fenotipo AB0 neonatale si basa sulla ricerca dei soli antigeni eritrocitari (isoagglutinine anti-A/-B fisiologicamente assenti). I volumi standard di trasfusione sono di <b>10–20 mL/kg</b>.</li><li><b>Anemia alla nascita / 1ª settimana:</b> correggere subito in caso di emorragia acuta/shock ipovolemico (Hb &lt; 8 g/dL o perdita volemica &gt; 20%) o mantenere Hct &gt; 0,35 in presenza di grave insufficienza cardio-respiratoria o chirurgia.</li><li><b>Anemia neonatale tardiva (&gt; 1ª settimana):</b> valutare i valori soglia in base all'età post-natale, la presenza di sintomi (tachicardia, tachipnea, apatia, difficoltà nella suzione) e la conta reticolocitaria (&gt; 100 &times; 10<sup>3</sup>/&mu;L indica valido compenso midollare).</li></ul>"
+};
+function toggleBusCat(idGruppo, btnCat) {
+  var grp = document.getElementById(idGruppo);
+  if (!grp) return;
+  var aperto = grp.classList.contains('is-open');
+
+  document.querySelectorAll('.bus-sublist').forEach(function(el) {
+    el.classList.remove('is-open');
+    el.style.display = '';
+  });
+
+  document.querySelectorAll('.bus-cat-btn').forEach(function(b) {
+    b.style.background = '#fff';
+    b.style.color = '#1e293b';
+    b.style.borderColor = '#e2e8f0';
+    var freccia = b.querySelector('span:last-child');
+    if (freccia) freccia.textContent = '▸';
+  });
+
+  if (!aperto) {
+    grp.classList.add('is-open');
+    btnCat.style.background = '#2563eb';
+    btnCat.style.color = '#fff';
+    btnCat.style.borderColor = '#2563eb';
+    var freccia = btnCat.querySelector('span:last-child');
+    if (freccia) freccia.textContent = '▾';
+  }
+}
+
+function apriVoceBus(chiave, btnSub) {
+  document.querySelectorAll('.bus-sub-btn').forEach(function(b) {
+    b.classList.remove('active-sub');
+  });
+  if (btnSub) btnSub.classList.add('active-sub');
+
+  var area = document.getElementById('bus-content-area');
+  if (area) {
+    area.innerHTML = datiBus[chiave] || "<h3 style='margin-top:0;'>Scheda in aggiornamento</h3><p>Voce pronta per l'inserimento.</p>";
+    area.classList.remove('bus-fade-in');
+    void area.offsetWidth;
+    area.classList.add('bus-fade-in');
+  }
+}
+
+document.getElementById('grp-sangue').classList.add('is-open');
+apriVoceBus('s-cronica', document.querySelector('.bus-sub-btn'));
+
+
+function apriVoceBus(chiave, btnSub) {
+  document.querySelectorAll('.bus-sub-btn').forEach(b => b.classList.remove('active-sub'));
+  if (btnSub) btnSub.classList.add('active-sub');
+  document.getElementById('bus-content-area').innerHTML = datiBus[chiave] || "<h3 style='margin-top:0;'>Scheda in aggiornamento</h3><p>Contenuto pronto per l'inserimento.</p>";
+}
+
+apriVoceBus('s-cronica', document.querySelector('.bus-sub-btn'));
+</script>
+
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+      <p>&copy; 2026 Servizio Immunotrasfusionale - Ospedale "Carlo Urbani" di Jesi (AST Ancona).</p>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL PUNTI CHIAVE PBM -->
+<div id="modal-pbm" onclick="chiudiModalPbm()" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: 20px;">
+  <div onclick="event.stopPropagation()" style="background: #ffffff; border-radius: 20px; max-width: 600px; width: 100%; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2); border: 1px solid #e2e8f0; overflow: hidden;">
+    
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 20px 24px 14px; border-bottom: 1px solid #e2e8f0;">
+      <div>
+        <span class="section-badge" style="margin-bottom: 4px;">Promemoria Rapido • Reparti</span>
+        <h3 style="margin: 0; font-size: 20px; color: #1e293b;">Buon Uso del Sangue: Punti Chiave</h3>
+      </div>
+      <button type="button" onclick="chiudiModalPbm()" style="background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; cursor: pointer; color: #475569;">✕</button>
+    </div>
+
+    <div style="padding: 20px 24px; max-height: 65vh; overflow-y: auto;">
+      <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.55; color: #475569;">
+        <li><strong style="color: #1e293b;">Tratta prima l'Anemia:</strong> In chirurgia elettiva correggere la sideropenia con <strong style="color: #1e293b;">Ferro e.v.</strong> (tramite Ambulatorio SIMT) prima di ricorrere alla trasfusione.</li>
+        <li><strong style="color: #1e293b;">Single Unit Policy:</strong> Nel paziente non emorragico prescrivere <strong style="color: #1e293b;">1 sola unità</strong> e rivalutare il quadro clinico prima di richiedere la seconda.</li>
+        <li><strong style="color: #1e293b;">Evita il Sovraccarico (TACO):</strong> Infondere lentamente nei pazienti anziani o cardiopatici e non usare PLASMASAFE come espansore volemico.</li>
+        <li><strong style="color: #1e293b;">Sicurezza Identificativa:</strong> Doppio controllo attivo di paziente, braccialetto e sacca al letto prima di iniziare ogni trasfusione; firma dell'avvenuta trasfusione entro i tempi previsti.</li>
+        <li><strong style="color: #1e293b;">Consenso Informato:</strong> Acquisire e registrare sempre il consenso informato scritto del paziente (salvo stato di necessità/urgenza).</li>
+      </ul>
+    </div>
+
+    <div style="padding: 14px 24px 20px; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end;">
+      <button type="button" class="nav-btn primary" onclick="chiudiModalPbm()">Ho capito</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function apriModalPbm() {
+  var m = document.getElementById('modal-pbm');
+  if (m) {
+    m.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function chiudiModalPbm() {
+  var m = document.getElementById('modal-pbm');
+  if (m) {
+    m.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') chiudiModalPbm();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=d8675d8c-5587-4209-98db-e565e2c24a67
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guida Rapida Gestione Emocomponenti</title>
+    <style>
+        :root {
+            --primary-color: #8b0000;
+            --secondary-color: #333;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --border-color: #ddd;
+            --accent-blood: #d9534f;
+            --accent-plasma: #f0ad4e;
+            --accent-platelets: #5bc0de;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--secondary-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-top: 30px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .no-print-btn {
+            display: block;
+            width: 200px;
+            margin: 20px auto 0 auto;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .no-print-btn:hover {
+            background-color: #a00000;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9em;
+            color: white;
+            display: inline-block;
+        }
+
+        .badge-blood { background-color: var(--accent-blood); }
+        .badge-plasma { background-color: var(--accent-plasma); color: #333; }
+        .badge-platelets { background-color: var(--accent-platelets); color: #333; }
+
+        .note-box {
+            background-color: #fdf7f7;
+            border-left: 5px solid var(--accent-blood);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .note-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .footer-disclaimer {
+            margin-top: 40px;
+            font-size: 0.85em;
+            color: #666;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Tempistiche e Conservazione Emocomponenti (SIT e Reparto)</h1>
+    
+    <button class="no-print-btn no-print" onclick="window.print()">Stampa / Salva in PDF</button>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Emocomponente</th>
+                    <th>Conservazione Corretta al SIT</th>
+                    <th>Stabilità Fuori Frigo / TA</th>
+                    <th>Stabilità Post-Scongelamento o Frigo</th>
+                    <th>Tempo Infusione</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge badge-blood">Concentrato Emazie</span></td>
+                    <td><strong>Max 42 giorni</strong><br><small>in frigoemoteca (+2°C / +6°C)</small></td>
+                    <td><strong>Max 4 ore</strong> dall'uscita</td>
+                    <td>Fino a scadenza originaria se reintrodotto correttamente</td>
+                    <td>90 &ndash; 120 min</td>
+                </tr>
+                
+                <tr>
+                    <td><span class="badge badge-plasma">PLASMASAFE</span></td>
+                    <td><strong>Max 24 mesi (2 anni)</strong><br><small>congelato (&le; -25°C)</small></td>
+                    <td><strong>Max 4 ore</strong> a Temp. Ambiente</td>
+                    <td><strong>Max 8 ore</strong> in frigo (+4°C)<br><small>(Mai ricongelare)</small></td>
+                    <td>~20 min<br><small>(Max 1 ml/kg/min)</small></td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-platelets">Concentrato Piastrine</span></td>
+                    <td><strong>Max 5 giorni</strong> (fino a 7 con screening)<br><small>a TA (20-24°C) in agitazione</small></td>
+                    <td><strong>Sempre a TA (20-24°C)</strong> in agitazione</td>
+                    <td><strong>VIETATO IL FRIGO</strong><br><small>Max 2 ore statiche in reparto</small></td>
+                    <td>20 &ndash; 30 min</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Focus: Conservazione Integrale degli Emocomponenti</h2>
+    <p>Quando non sono ancora stati distribuiti o manipolati, gli emocomponenti mantengono la loro stabilità ottimale solo rispettando rigorosi criteri fisici:</p>
+    <ul>
+        <li><strong>Globuli Rossi:</strong> La soluzione additiva preserva l'integrità della membrana cellulare e il metabolismo del glucosio fino a 42 giorni. Una temperatura inferiore ai +2°C provocherebbe l'emolisi delle cellule, mentre sopra i +6°C accelererebbe il deterioramento e il rischio batterico.</li>
+        <li><strong>PLASMASAFE (Plasma congelato):</strong> Il congelamento rapido a bassissime temperature blocca la degradazione dei fattori labili della coagulazione (Fattore V e VIII). La validità di 24 mesi decade immediatamente al momento dello scongelamento.</li>
+        <li><strong>Piastrine:</strong> Il limite dei 5 giorni è imposto per motivi di sicurezza microbiologica. Poiché devono essere conservate a temperatura ambiente (condizione ideale per la replicazione di eventuali batteri), non possono essere stoccate a lungo termine.</li>
+    </ul>
+
+    <h2>Focus Lavorazione: Categorie Plasma (Pre-Congelamento)</h2>
+    <p>Prima del congelamento, il plasma viene catalogato in base al metodo di prelievo e al tempo trascorso dal momento del prelievo:</p>
+    <ul>
+        <li><strong>Categoria A (Da Aferesi):</strong> Plasma ottenuto tramite plasmaferesi. Se congelato entro 6 ore (Sottocategoria A1) è ad uso clinico trasfusionale. Tra le 6 e le 18 ore (A2) è destinato al frazionamento industriale.</li>
+        <li><strong>Categoria B (Da Sangue Intero):</strong> Ottenuto dalla separazione del sangue intero. Se congelato entro 6 ore (o 18 ore a temperatura controllata &lt;10°C) mantiene intatti i fattori labili e la sottocategoria B1 è idonea all'uso clinico.</li>
+        <li><strong>Categoria C (Uso Industriale):</strong> Plasma separato tardivamente (oltre le 18-24 ore dal prelievo). Ha perso i fattori di coagulazione labili (Fattore VIII e V) e viene inviato all'industria farmaceutica esclusivamente per la produzione di albumina e immunoglobuline.</li>
+    </ul>
+
+    <div class="note-box">
+        <strong>⚠️ Regole Generali d'Oro per il Reparto:</strong>
+        <ul>
+            <li>Tutti gli emocomponenti devono essere completati entro e non oltre le <strong>4 ore</strong> dall'inizio dell'infusione per prevenire il rischio di proliferazione batterica.</li>
+            <li>Nessun emocomponente deve mai essere conservato nei frigoriferi d'uso comune di reparto o d'infermeria.</li>
+            <li>Utilizzare sempre i deflussori provvisti di filtro specifico per emocomponenti (170-260 µm).</li>
+        </ul>
+    </div>
+
+    <div class="footer-disclaimer">
+        <em>Le informazioni contenute in questo documento sono a scopo puramente didattico e di orientamento. Fare sempre riferimento alle procedure operative interne della propria Azienda Sanitaria, alle indicazioni del Servizio Immunotrasfusionale (SIT) locale e alle linee guida del Centro Nazionale Sangue (CNS).</em>
+    </div>
+</div>
+
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="d8675d8c-5587-4209-98db-e565e2c24a67" data-app-host="app.netlify.com" data-account-tier="free"></script>

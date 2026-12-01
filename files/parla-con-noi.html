@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parla con noi - Servizio Immunotrasfusionale Jesi</title>
+  <!-- Collega il tuo CSS principale (controlla che il percorso ../style.css sia quello giusto) -->
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    /* Stili specifici per la pagina Parla con noi */
+    .contact-horizontal-card {
+      cursor: default;
+      margin-bottom: 32px;
+    }
+    .contact-horizontal-card:hover {
+      transform: none;
+    }
+
+    /* Griglia orizzontale del form: campi a sinistra, messaggio a destra */
+    .horizontal-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 24px;
+      margin-top: 20px;
+      align-items: start;
+    }
+
+    .form-col-left {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #0f172a;
+      background-color: #f8fafc;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #c8102e;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.12);
+    }
+
+    .form-disclaimer {
+      font-size: 0.82rem;
+      color: #64748b;
+      background-color: #f1f5f9;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border-left: 3px solid #94a3b8;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .form-btn-submit {
+      align-self: flex-start;
+      padding: 12px 28px;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+    }
+
+    /* Sezione Messaggi Pubblicati sotto il form */
+    .messages-board-card {
+      cursor: default;
+    }
+    .messages-board-card:hover {
+      transform: none;
+    }
+
+    .messaggi-titolo {
+      font-size: 1.3rem;
+      color: #1e293b;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .lista-messaggi {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .messaggio-item {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #c8102e;
+      border-radius: 8px;
+      padding: 18px;
+      animation: comparsaMessaggio 0.3s ease;
+    }
+
+    .messaggio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .messaggio-autore {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 1rem;
+    }
+
+    .messaggio-ruolo {
+      font-size: 0.8rem;
+      background-color: #fee2e2;
+      color: #991b1b;
+      padding: 2px 10px;
+      border-radius: 12px;
+      margin-left: 8px;
+      font-weight: 600;
+    }
+
+    .messaggio-data {
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    .messaggio-testo {
+      color: #334155;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      white-space: pre-line;
+      margin: 0;
+    }
+
+    .nessun-messaggio {
+      color: #64748b;
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+
+    @keyframes comparsaMessaggio {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive su tablet e smartphone */
+    @media (max-width: 768px) {
+      .horizontal-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo">
+        <img src="../images/logo.png" alt="Logo Trasfusionale Jesi" class="logo-img">
+        <span class="logo-text">Trasfusionale Jesi</span>
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Apri menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="../index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="donazione.html" class="nav-link">Donazione</a>
+          </li>
+          <li class="nav-item">
+            <a href="laboratorio.html" class="nav-link">Laboratorio</a>
+          </li>
+          <li class="nav-item">
+            <a href="emoderivati.html" class="nav-link">Emoderivati</a>
+          </li>
+          <li class="nav-item">
+            <a href="ambulatorio.html" class="nav-link">Ambulatorio</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="sosp.html" class="nav-btn secondary">Criteri Donazioni</a>
+          <a href="parla-con-noi.html" class="nav-btn primary active">Parla con noi</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main class="main-content">
+    <!-- Intestazione pagina -->
+	<section class="hero-section showcase">
+   <img src="../images/don.jpeg" alt="parlaconnoi">
+    <div class="hero-container showcase-content">
+     <span class="hero-badge">AST Ancona • Ospedale Carlo Urbani - Jesi</span>
+        <h1>Parla con noi</h1>
+        <p>
+          Spazio aperto dedicato a donatori, pazienti e cittadini per lasciare un messaggio, una domanda o un suggerimento al Servizio Immunotrasfusionale.
+        </p>
+  </section>
+   
+    <!-- Sezione principale: Form Orizzontale + Bacheca Messaggi -->
+    <section class="content-section">
+      <div class="content-container">
+
+        <!-- 1. CARD FORM ORIZZONTALE -->
+        <div class="feature-card contact-horizontal-card">
+          <div class="feature-card-body">
+            <div class="news-header">
+              <span class="news-badge">Scrivici un messaggio</span>
+              <h2 class="news-main-title">Lascia il tuo contributo</h2>
+              <p class="feature-text">
+                Compila i campi qui sotto: il tuo messaggio verrà pubblicato in tempo reale nella bacheca sottostante.
+              </p>
+            </div>
+
+            <form id="bachecaForm">
+              <div class="horizontal-form-grid">
+                
+                <!-- Colonna Sinistra: Nome e Qualifica -->
+                <div class="form-col-left">
+                  <div class="form-group">
+                    <label for="autore">Il tuo Nome *</label>
+                    <input type="text" id="autore" placeholder="Es. Marco B." required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="ruolo">Chi sei (facoltativo)</label>
+                    <input type="text" id="ruolo" placeholder="Es. Donatore AVIS, Paziente, Visitatore">
+                  </div>
+
+                  <p class="form-disclaimer">
+                    ⚠️ Non inserire dati sanitari sensibili, referti o richieste cliniche urgenti.
+                  </p>
+                </div>
+
+                <!-- Colonna Destra: Messaggio e Bottone -->
+                <div class="form-col-right">
+                  <div class="form-group" style="flex: 1;">
+                    <label for="testoMessaggio">Il tuo messaggio *</label>
+                    <textarea id="testoMessaggio" rows="5" placeholder="Scrivi qui la tua domanda, un ringraziamento o un'osservazione..." required></textarea>
+                  </div>
+
+                  <button type="submit" class="nav-btn primary form-btn-submit">
+                    Pubblica Messaggio →
+                  </button>
+                </div>
+
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- 2. CARD BACHECA MESSAGGI SOTTOSTANTE -->
+        <div class="feature-card messages-board-card">
+          <div class="feature-card-body">
+            <h3 class="messaggi-titolo">
+              Messaggi dei visitatori (<span id="contatoreMessaggi">0</span>)
+            </h3>
+            <div id="listaMessaggi" class="lista-messaggi">
+              <p class="nessun-messaggio">Caricamento messaggi in corso...</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- SCRIPT SUPABASE -->
+  <script src="https://jsdelivr.net"></script>
+  <script>
+    // INCOLLA QUI I TUOI DUE CODICI DI SUPABASE
+    const SUPABASE_URL = 'https://odlixmkutxtlerervdix.supabase.co/rest/v1/';
+    const SUPABASE_KEY = 'sb_publishable_oavycLnNmeI5CQITmCQAQw_i20qiAvo';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('bachecaForm');
+      const listaMessaggi = document.getElementById('listaMessaggi');
+      const contatore = document.getElementById('contatoreMessaggi');
+
+      function escapeHTML(str) {
+        if (!str) return '';
+        return str.replace(/[&<>'"]/g, tag => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+        }[tag]));
+      }
+
+      async function caricaMessaggi() {
+        const { data, error } = await db
+          .from('messaggi')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          listaMessaggi.innerHTML = '<p class="nessun-messaggio">Errore nel caricamento dei messaggi. Controlla i codici Supabase.</p>';
+          return;
+        }
+
+        contatore.textContent = data.length;
+
+        if (data.length === 0) {
+          listaMessaggi.innerHTML = '<p class="nessun-messaggio">Nessun messaggio presente. Scrivi tu il primo!</p>';
+          return;
+        }
+
+        listaMessaggi.innerHTML = data.map(msg => {
+          const dataFormattata = new Date(msg.created_at).toLocaleString('it-IT', {
+            day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+          });
+
+          return `
+            <div class="messaggio-item">
+              <div class="messaggio-header">
+                <div>
+                  <span class="messaggio-autore">${escapeHTML(msg.autore)}</span>
+                  ${msg.ruolo ? `<span class="messaggio-ruolo">${escapeHTML(msg.ruolo)}</span>` : ''}
+                </div>
+                <span class="messaggio-data">${dataFormattata}</span>
+              </div>
+              <p class="messaggio-testo">${escapeHTML(msg.testo)}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = 'Invio in corso...';
+
+        const autore = document.getElementById('autore').value.trim();
+        const ruolo = document.getElementById('ruolo').value.trim();
+        const testo = document.getElementById('testoMessaggio').value.trim();
+
+        const { error } = await db
+          .from('messaggi')
+          .insert([{ autore, ruolo, testo }]);
+
+        btn.disabled = false;
+        btn.textContent = 'Pubblica Messaggio →';
+
+        if (!error) {
+          form.reset();
+          caricaMessaggi();
+        } else {
+          alert('Errore durante l\'invio. Verifica la connessione o le impostazioni di Supabase.');
+        }
+      });
+
+      caricaMessaggi();
+    });
+  </script>
+</body>
+</html>
