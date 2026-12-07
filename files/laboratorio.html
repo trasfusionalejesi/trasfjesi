@@ -49,7 +49,7 @@
       </ul>
 
       <div class="nav-actions">
-        <a href="criteri.html" class="nav-btn secondary">Criteri Donatore</a>
+        <a href="files/decret.html" class="nav-btn secondary">Decreto 2015</a>
         <a href="contatti.html" class="nav-btn primary">Contatti e Orari</a>
       </div>
     </div>
@@ -406,6 +406,23 @@ if (containerElement && chart) {
     resizeObserver.observe(containerElement);
 }
 </script>
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('navMenu');
 
+  // Apre e chiude il menu al clic sull'hamburger
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navMenu.classList.toggle('active');
+  });
+
+  // Chiude il menu in automatico quando si clicca su un link
+  document.querySelectorAll('.nav-link, .nav-btn').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navMenu.classList.remove('active');
+    });
+  });
+</script>
 </body>
 </html>

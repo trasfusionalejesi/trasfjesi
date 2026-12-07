@@ -35,17 +35,32 @@
       <img src="../images/logo.png" alt="Logo Trasfusionale Jesi" class="logo-img">
       <span class="logo-text">Trasfusionale Jesi</span>
     </a>
+
     <button class="hamburger" id="hamburger" aria-label="Apri menu">
-      <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
     </button>
+
     <div class="nav-menu" id="navMenu">
       <ul class="nav-list">
-        <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
-        <li class="nav-item"><a href="donazione.html" class="nav-link">Donazione</a></li>
-        <li class="nav-item"><a href="laboratorio.html" class="nav-link">Laboratorio</a></li>
-        <li class="nav-item"><a href="emoderivati.html" class="nav-link">Emoderivati</a></li>
-        <li class="nav-item"><a href="ambulatorio.html" class="nav-link">Ambulatorio</a></li>
+        <li class="nav-item">
+          <a href="../index.html" class="nav-link">Home</a>
+        </li>
+        <li class="nav-item">
+          <a href="donazione.html" class="nav-link">Donazione</a>
+        </li>
+        <li class="nav-item">
+          <a href="laboratorio.html" class="nav-link">Laboratorio</a>
+        </li>
+        <li class="nav-item">
+          <a href="emoderivati.html" class="nav-link active">Emoderivati</a>
+        </li>
+        <li class="nav-item">
+          <a href="ambulatorio.html" class="nav-link">Ambulatorio</a>
+        </li>
       </ul>
+
       <div class="nav-actions">
         <a href="buon-uso-sangue.html" class="nav-btn secondary">Buon Uso del Sangue</a>
         <a href="contatti.html" class="nav-btn primary">Contatti e Orari</a>
@@ -1153,6 +1168,23 @@ function apriProcedura(idTarget) {
   }
 }
 </script>
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('navMenu');
 
+  // Apre e chiude il menu al clic sull'hamburger
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navMenu.classList.toggle('active');
+  });
+
+  // Chiude il menu in automatico quando si clicca su un link
+  document.querySelectorAll('.nav-link, .nav-btn').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navMenu.classList.remove('active');
+    });
+  });
+</script>
 </body>
 </html>
