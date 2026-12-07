@@ -1612,6 +1612,23 @@ viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
   </div>
 </div>
 
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('navMenu');
 
+  // Apre e chiude il menu al clic sull'hamburger
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navMenu.classList.toggle('active');
+  });
+
+  // Chiude il menu in automatico quando si clicca su un link
+  document.querySelectorAll('.nav-link, .nav-btn').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navMenu.classList.remove('active');
+    });
+  });
+</script>
 </body>
 </html>
