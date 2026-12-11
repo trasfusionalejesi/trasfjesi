@@ -1432,9 +1432,6 @@ display: flex;
         </div>
       </a>
 
-      <!-- ========================================== -->
-      <!-- NUOVO BLOCCO: 3 Card inferiori cliccabili  -->
-      <!-- ========================================== -->
            <!-- ========================================== -->
       <!-- NUOVO BLOCCO: 3 Card inferiori cliccabili  -->
       <!-- ========================================== -->
@@ -1483,7 +1480,57 @@ display: flex;
         </a>
 
       </div>
+       <!-- ========================================== -->
+      <!-- NUOVO BLOCCO: 4 Card inferiori cliccabili  -->
+      <!-- ========================================== -->
+      <div class="feature-grid" style="margin-top: 32px;">
+        
+        <!-- 1. Tempistiche e Conservazione Emocomponenti -->
+        <a href="https://www.bloodtransfusion.it/bt" class="feature-card">
+          <div class="feature-card-img">
+            <img src="images/bt.png" alt="Blood Transfusion">
+          </div>
+          <div class="feature-card-body">
+            <h3 class="feature-title">Blood Transfusion</h3>
+            <p class="feature-text">
+             Dal 1955, la prima rivista scientifica al mondo dedicata alla Medicina Trasfusionale
+            </p>
+            <span class="card-cta">Scopri di più →</span>
+          </div>
+        </a>
 
+        <!-- 2. Buon Uso del Sangue -->
+        <a href="https://inviaggio.simti.it/" class="feature-card">
+          <div class="feature-card-img">
+            <img src="images/paese.png" alt="I paesi del mondo">
+          </div>
+          <div class="feature-card-body">
+            <h3 class="feature-title">Il Donatore che viaggia.</h3>
+            <p class="feature-text">
+              I PAESI DEL MONDO<br>
+Visualizza tutte le procedure filtrate per paesi
+destinate ai donatori che tornano da un viaggio
+            </p>
+            <span class="card-cta">Scopri di più →</span>
+          </div>
+        </a>
+
+        <!-- 3. Procedure Operative -->
+        <a href="https://www.centronazionalesangue.it/" class="feature-card">
+          <div class="feature-card-img">
+            <img src="images/cns.png" alt="Centro Nazionale Sangue">
+          </div>
+          <div class="feature-card-body">
+            <h3 class="feature-title">Links</h3>
+            <p class="feature-text">
+              Il Centro Nazionale Sangue è stato istituito con Decreto del Ministro della Salute del 26 aprile 2007. Ha iniziato il mandato il 1° agosto 2007.
+È un centro nazionale del Ministero della Salute che opera presso l’Istituto Superiore di Sanità.
+            </p>
+            <span class="card-cta">Scopri di più →</span>
+          </div>
+        </a>
+
+      </div>
 
     </div>
   </section>
@@ -1611,7 +1658,40 @@ viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
     </div>
   </div>
 </div>
+<script>
+  function apriModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden'; // Blocca lo scorrimento della pagina sotto
+    }
+  }
 
+  function chiudiModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+
+  // Chiude cliccando fuori dal riquadro bianco
+  function chiudiModalSfondo(event, id) {
+    if (event.target.id === id) {
+      chiudiModal(id);
+    }
+  }
+
+  // Chiude premendo il tasto ESC sulla tastiera
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.active').forEach(m => {
+        m.classList.remove('active');
+      });
+      document.body.style.overflow = '';
+    }
+  });
+</script>
 <script>
   const hamburger = document.getElementById('hamburger');
   const navMenu = document.getElementById('navMenu');
